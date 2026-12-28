@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc -b",
     "tool": "mkdir -p .build && swiftc -O -suppress-warnings tools/livephoto/main.swift -o .build/live-photo && swiftc -O -suppress-warnings tools/livephoto/verify.swift -o .build/verify-live-photo",
-    "render": "npm run tool && node tools/render.ts"
+    "render": "npm run tool && node tools/render.ts",
+    "release": "gh release view wallpapers -R nielsvanrijn/iOS-wallpapers >/dev/null 2>&1 || gh release create wallpapers -R nielsvanrijn/iOS-wallpapers --title Wallpapers --notes 'Live Photo downloads for the site, uploaded by npm run release.' && gh release upload wallpapers .build/release/*.pvt.zip --clobber -R nielsvanrijn/iOS-wallpapers"
   },
   "dependencies": {
     "vue": "^3.5.48"

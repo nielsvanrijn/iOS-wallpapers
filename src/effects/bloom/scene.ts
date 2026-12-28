@@ -1,0 +1,74 @@
+import { createBlossom } from './engine-blossom'
+import { createRose } from './engine-rose'
+import { limits } from './render'
+import { mixInk, TAU, type Bed } from './stage'
+import { BLOOM } from '../catalog'
+import { lockLayout, type Box } from '../../lib/layout'
+import { paintSky, type Effect, type Scene, type SceneInit } from '../types'
+
+limits.dpr = 3
+limits.pixels = 14_000_000
+
+function createBloom(init: SceneInit): Scene {
+  const { canvas, width, height, dpr, host, look, clock } = init
+  const t = { engine: 0, k: 1.2, power: 1.4, buttons: 0, gust: 6, breeze: 0.5, ...look.tune }
+  const ctx = canvas.getContext('2d')!
+  const fx = document.createElement('canvas')
+  fx.width = canvas.width
+  fx.height = canvas.height
+  const fxCtx = fx.getContext('2d')!
+  const engine = t.engine ? createRose() : createBlossom()
+  // The ink reads light or dark from the wallpaper behind it
+  host.style.setProperty('--ui-bg', look.sky[0])
+  const ink = mixInk(host, look.ink, engine.color)
+  const bedOf = (b: Box, r: number, k: number): Bed => {
+    const w = b.hw * 2
+    const h = b.hh * 2
+    return {
+      el: host, ink, x: b.x, y: b.y, w, h, r, round: 2 * (w + h - 4 * r) + TAU * r, k,
+      from: { x: -w * 0.4, y: h * 0.5 }, power: t.power, held: true, reduced: false, still: 0, alpha: 1, left: 0,
+    }
+  }
+  // A wreath round the clock, as the lab grows one round an element; with widgets it takes in the widget row
+  const { widgets, buttons } = lockLayout(width, height)
+  const top = clock.y - clock.hh
+  const bottom = init.arrangement === 'widgets' ? widgets.y + widgets.hh : clock.y + clock.hh
+  const crown = { x: width / 2, y: (top + bottom) / 2, hw: Math.min(clock.hw, widgets.hw) + 6, hh: (bottom - top) / 2 }
+  const beds = [bedOf(crown, 26 * width / 393, t.k)]
+  if (t.buttons) for (const b of buttons) beds.push(bedOf(b, b.hw, t.k * 0.8))
+  let time = 0
+  let dt = 1 / 60
+  for (const bed of beds) engine.bloom(bed)
+
+  return {
+    wake() {
+      // A gust: loose petals blow past the flowers
+      for (let i = 0; i < t.gust; i++) engine.drift(beds[0]!)
+    },
+    step(by) {
+      dt = by
+      time += by
+      // Now and then a petal drifts past, so the clip never starts from a standstill
+      if (Math.floor(time / t.breeze) !== Math.floor((time - by) / t.breeze)) engine.drift(beds[0]!)
+    },
+    draw() {
+      fxCtx.setTransform(1, 0, 0, 1, 0, 0)
+      fxCtx.clearRect(0, 0, fx.width, fx.height)
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      engine.draw({ ctx: fxCtx, dt, time, w: width, h: height, dpr, view: [0, 0, width, height] }, beds)
+      paintSky(ctx, look)
+      ctx.drawImage(fx, 0, 0)
+    },
+    dispose() {
+      engine.clear()
+    },
+  }
+}
+
+export const bloom: Effect = {
+  ...BLOOM,
+  // The flowers open first; the clip starts with them in full bloom
+  warmup: 4.5,
+  duration: 1,
+  create: createBloom,
+}

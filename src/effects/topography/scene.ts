@@ -14,8 +14,7 @@ void main() {
   o = vec4(uInk * line, line);
 }`
 
-const DENSITY = 14
-const SPEED = 1.4
+const DEFAULTS = { density: 14, speed: 1.4, hurry: 0.55, width: 1.1, hills: 1, summit: 0 }
 
 function createTopography({ canvas, width, height, dpr, look, calm }: SceneInit): Scene {
   const ctx = canvas.getContext('2d')!
@@ -26,7 +25,8 @@ function createTopography({ canvas, width, height, dpr, look, calm }: SceneInit)
   const view = new View()
   view.users++
   const land = new Land(look.seed)
-  land.resize(width, height)
+  const t = { ...DEFAULTS, ...look.tune }
+  land.resize(width, height, t.hills)
   land.setCalm(calm)
   const ink = toRgb(look.ink)
   const dark = luma(toRgb(look.sky[0])) < 0.5
@@ -34,15 +34,17 @@ function createTopography({ canvas, width, height, dpr, look, calm }: SceneInit)
   return {
     wake() {
       // Time runs ahead for a moment: the land visibly reshapes, then settles to the slow drift
-      land.hurry(0.55)
+      land.hurry(t.hurry)
+      // Some variants also push a new peak up in the open ground below the clock
+      if (t.summit) land.raise('summit', { x: width * (0.3 + 0.4 * land.random()), y: height * (0.55 + 0.2 * land.random()), hw: 0, hh: 0 }, 0, t.summit, 99, true)
     },
     step(dt) {
-      land.step(dt, SPEED, DENSITY)
+      land.step(dt, t.speed, t.density)
     },
     draw() {
       paintSky(ctx, look)
       fxCtx.setTransform(1, 0, 0, 1, 0, 0)
-      if (view.draw(fxCtx, land, LINES, dpr, { uLevels: DENSITY, uWidth: 1.1, uDark: dark ? 1 : 0, uInk: ink })) ctx.drawImage(fx, 0, 0)
+      if (view.draw(fxCtx, land, LINES, dpr, { uLevels: t.density, uWidth: t.width, uDark: dark ? 1 : 0, uInk: ink })) ctx.drawImage(fx, 0, 0)
     },
     dispose() {
       view.leave()

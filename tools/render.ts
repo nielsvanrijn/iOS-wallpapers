@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -18,6 +18,9 @@ const out = only.out ? resolve(only.out) : join(root, 'public/wallpapers')
 const tool = join(root, '.build/live-photo')
 const verify = join(root, '.build/verify-live-photo')
 const template = join(root, 'tools/template/live-photo-meta.mov')
+/** Downloads are too large for the repo: they go to a GitHub release, uploaded by `npm run publish` */
+const RELEASE = 'https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/'
+const releaseDir = join(root, '.build/release')
 /** The size the web page previews with */
 const PREVIEW = '1206x2622'
 
@@ -67,11 +70,12 @@ for (const effect of catalog) {
         const bundle = join(frames, `${name}.pvt`)
         sh(tool, ['make', '--frames', frames, '--template', template, '--out', bundle, '--fps', '60', '--still-at', '0.5', ...(only.make?.split(' ') ?? [])])
         sh(verify, [join(bundle, `${name}.HEIC`), join(bundle, `${name}.MOV`)])
-        const zip = join(dir, only.out ? `${name}.pvt.zip` : `${key}.pvt.zip`)
+        const zip = join(only.out ? dir : releaseDir, `${name}.pvt.zip`)
+        mkdirSync(dirname(zip), { recursive: true })
         rmSync(zip, { force: true })
         // Stored, not deflated: the movie is compressed already, and Files unpacks it instantly
         sh('zip', ['-0', '-qrX', zip, `${name}.pvt`], frames)
-        entry.sizes[key] = { file: `wallpapers/${path}/${key}.pvt.zip`, bytes: statSync(zip).size }
+        entry.sizes[key] = { file: `${RELEASE}${name}.pvt.zip`, bytes: statSync(zip).size }
         if (key === PREVIEW && !only.out) {
           const last = join(frames, `${String(n - 1).padStart(5, '0')}.png`)
           sh('ffmpeg', ['-y', '-v', 'error', '-i', last, '-vf', 'scale=604:-2', '-q:v', '3', join(dir, 'poster.jpg')])

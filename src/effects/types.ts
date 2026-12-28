@@ -11,6 +11,8 @@ export interface Look {
   seed: number
   /** Shown on swatches */
   swatch: string
+  /** Per-effect settings that make this variant move and look different from the others */
+  tune?: Record<string, number>
 }
 
 export interface SceneInit {

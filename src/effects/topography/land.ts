@@ -129,12 +129,13 @@ export class Land {
     this.time = 3 + (seed % 97)
   }
 
-  resize(w: number, h: number) {
+  /** `hills` scales the size of the hills */
+  resize(w: number, h: number, hills = 1) {
     if (w === this.w && h === this.h) return
     this.w = w
     this.h = h
     this.cell = Math.max(CELL, Math.sqrt(w * h / MAX_CELLS))
-    this.scale = 0.74 + 0.26 * smooth(360, 1100, w)
+    this.scale = (0.74 + 0.26 * smooth(360, 1100, w)) * hills
     this.nx = Math.ceil(w / this.cell) + 1 + PAD * 2
     this.ny = Math.ceil(h / this.cell) + 1 + PAD * 2
     const n = this.nx * this.ny

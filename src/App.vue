@@ -103,7 +103,7 @@ onMounted(async () => manifest.value = await loadManifest())
         </section>
 
         <section>
-          <h2 class="step"><span>2</span> Look</h2>
+          <h2 class="step"><span>2</span> Motion</h2>
           <div class="mt-4 flex flex-wrap gap-2">
             <button
               v-for="l in effect.looks"

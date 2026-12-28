@@ -4,3 +4,4 @@ dist
 device-test
 .DS_Store
 public/test
+public/wallpapers/**/*.pvt.zip
