@@ -1,0 +1,378 @@
+{
+  "topography": {
+    "midnight": {
+      "clean": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/topography/midnight/clean/1320x2868.pvt.zip",
+            "bytes": 1436379
+          },
+          "1206x2622": {
+            "file": "wallpapers/topography/midnight/clean/1206x2622.pvt.zip",
+            "bytes": 1352300
+          },
+          "1260x2736": {
+            "file": "wallpapers/topography/midnight/clean/1260x2736.pvt.zip",
+            "bytes": 1399481
+          },
+          "1290x2796": {
+            "file": "wallpapers/topography/midnight/clean/1290x2796.pvt.zip",
+            "bytes": 1410168
+          },
+          "1179x2556": {
+            "file": "wallpapers/topography/midnight/clean/1179x2556.pvt.zip",
+            "bytes": 1353826
+          },
+          "1170x2532": {
+            "file": "wallpapers/topography/midnight/clean/1170x2532.pvt.zip",
+            "bytes": 1324776
+          }
+        },
+        "poster": "wallpapers/topography/midnight/clean/poster.jpg",
+        "preview": "wallpapers/topography/midnight/clean/preview.mp4"
+      },
+      "widgets": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/topography/midnight/widgets/1320x2868.pvt.zip",
+            "bytes": 1319505
+          },
+          "1206x2622": {
+            "file": "wallpapers/topography/midnight/widgets/1206x2622.pvt.zip",
+            "bytes": 1254724
+          },
+          "1260x2736": {
+            "file": "wallpapers/topography/midnight/widgets/1260x2736.pvt.zip",
+            "bytes": 1289392
+          },
+          "1290x2796": {
+            "file": "wallpapers/topography/midnight/widgets/1290x2796.pvt.zip",
+            "bytes": 1310242
+          },
+          "1179x2556": {
+            "file": "wallpapers/topography/midnight/widgets/1179x2556.pvt.zip",
+            "bytes": 1247918
+          },
+          "1170x2532": {
+            "file": "wallpapers/topography/midnight/widgets/1170x2532.pvt.zip",
+            "bytes": 1232239
+          }
+        },
+        "poster": "wallpapers/topography/midnight/widgets/poster.jpg",
+        "preview": "wallpapers/topography/midnight/widgets/preview.mp4"
+      }
+    },
+    "moss": {
+      "clean": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/topography/moss/clean/1320x2868.pvt.zip",
+            "bytes": 1407415
+          },
+          "1206x2622": {
+            "file": "wallpapers/topography/moss/clean/1206x2622.pvt.zip",
+            "bytes": 1323620
+          },
+          "1260x2736": {
+            "file": "wallpapers/topography/moss/clean/1260x2736.pvt.zip",
+            "bytes": 1365879
+          },
+          "1290x2796": {
+            "file": "wallpapers/topography/moss/clean/1290x2796.pvt.zip",
+            "bytes": 1381726
+          },
+          "1179x2556": {
+            "file": "wallpapers/topography/moss/clean/1179x2556.pvt.zip",
+            "bytes": 1306222
+          },
+          "1170x2532": {
+            "file": "wallpapers/topography/moss/clean/1170x2532.pvt.zip",
+            "bytes": 1288820
+          }
+        },
+        "poster": "wallpapers/topography/moss/clean/poster.jpg",
+        "preview": "wallpapers/topography/moss/clean/preview.mp4"
+      },
+      "widgets": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/topography/moss/widgets/1320x2868.pvt.zip",
+            "bytes": 1290426
+          },
+          "1206x2622": {
+            "file": "wallpapers/topography/moss/widgets/1206x2622.pvt.zip",
+            "bytes": 1232385
+          },
+          "1260x2736": {
+            "file": "wallpapers/topography/moss/widgets/1260x2736.pvt.zip",
+            "bytes": 1253012
+          },
+          "1290x2796": {
+            "file": "wallpapers/topography/moss/widgets/1290x2796.pvt.zip",
+            "bytes": 1274624
+          },
+          "1179x2556": {
+            "file": "wallpapers/topography/moss/widgets/1179x2556.pvt.zip",
+            "bytes": 1220030
+          },
+          "1170x2532": {
+            "file": "wallpapers/topography/moss/widgets/1170x2532.pvt.zip",
+            "bytes": 1203841
+          }
+        },
+        "poster": "wallpapers/topography/moss/widgets/poster.jpg",
+        "preview": "wallpapers/topography/moss/widgets/preview.mp4"
+      }
+    },
+    "sandstone": {
+      "clean": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/topography/sandstone/clean/1320x2868.pvt.zip",
+            "bytes": 1237153
+          },
+          "1206x2622": {
+            "file": "wallpapers/topography/sandstone/clean/1206x2622.pvt.zip",
+            "bytes": 1194346
+          },
+          "1260x2736": {
+            "file": "wallpapers/topography/sandstone/clean/1260x2736.pvt.zip",
+            "bytes": 1212372
+          },
+          "1290x2796": {
+            "file": "wallpapers/topography/sandstone/clean/1290x2796.pvt.zip",
+            "bytes": 1225480
+          },
+          "1179x2556": {
+            "file": "wallpapers/topography/sandstone/clean/1179x2556.pvt.zip",
+            "bytes": 1168940
+          },
+          "1170x2532": {
+            "file": "wallpapers/topography/sandstone/clean/1170x2532.pvt.zip",
+            "bytes": 1155844
+          }
+        },
+        "poster": "wallpapers/topography/sandstone/clean/poster.jpg",
+        "preview": "wallpapers/topography/sandstone/clean/preview.mp4"
+      },
+      "widgets": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/topography/sandstone/widgets/1320x2868.pvt.zip",
+            "bytes": 1158391
+          },
+          "1206x2622": {
+            "file": "wallpapers/topography/sandstone/widgets/1206x2622.pvt.zip",
+            "bytes": 1101124
+          },
+          "1260x2736": {
+            "file": "wallpapers/topography/sandstone/widgets/1260x2736.pvt.zip",
+            "bytes": 1133297
+          },
+          "1290x2796": {
+            "file": "wallpapers/topography/sandstone/widgets/1290x2796.pvt.zip",
+            "bytes": 1144989
+          },
+          "1179x2556": {
+            "file": "wallpapers/topography/sandstone/widgets/1179x2556.pvt.zip",
+            "bytes": 1090754
+          },
+          "1170x2532": {
+            "file": "wallpapers/topography/sandstone/widgets/1170x2532.pvt.zip",
+            "bytes": 1080714
+          }
+        },
+        "poster": "wallpapers/topography/sandstone/widgets/poster.jpg",
+        "preview": "wallpapers/topography/sandstone/widgets/preview.mp4"
+      }
+    }
+  },
+  "petals": {
+    "sakura-dusk": {
+      "clean": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/petals/sakura-dusk/clean/1320x2868.pvt.zip",
+            "bytes": 436602
+          },
+          "1206x2622": {
+            "file": "wallpapers/petals/sakura-dusk/clean/1206x2622.pvt.zip",
+            "bytes": 461742
+          },
+          "1260x2736": {
+            "file": "wallpapers/petals/sakura-dusk/clean/1260x2736.pvt.zip",
+            "bytes": 436014
+          },
+          "1290x2796": {
+            "file": "wallpapers/petals/sakura-dusk/clean/1290x2796.pvt.zip",
+            "bytes": 467535
+          },
+          "1179x2556": {
+            "file": "wallpapers/petals/sakura-dusk/clean/1179x2556.pvt.zip",
+            "bytes": 485534
+          },
+          "1170x2532": {
+            "file": "wallpapers/petals/sakura-dusk/clean/1170x2532.pvt.zip",
+            "bytes": 454664
+          }
+        },
+        "poster": "wallpapers/petals/sakura-dusk/clean/poster.jpg",
+        "preview": "wallpapers/petals/sakura-dusk/clean/preview.mp4"
+      },
+      "widgets": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/petals/sakura-dusk/widgets/1320x2868.pvt.zip",
+            "bytes": 451667
+          },
+          "1206x2622": {
+            "file": "wallpapers/petals/sakura-dusk/widgets/1206x2622.pvt.zip",
+            "bytes": 448555
+          },
+          "1260x2736": {
+            "file": "wallpapers/petals/sakura-dusk/widgets/1260x2736.pvt.zip",
+            "bytes": 417687
+          },
+          "1290x2796": {
+            "file": "wallpapers/petals/sakura-dusk/widgets/1290x2796.pvt.zip",
+            "bytes": 463991
+          },
+          "1179x2556": {
+            "file": "wallpapers/petals/sakura-dusk/widgets/1179x2556.pvt.zip",
+            "bytes": 460996
+          },
+          "1170x2532": {
+            "file": "wallpapers/petals/sakura-dusk/widgets/1170x2532.pvt.zip",
+            "bytes": 438184
+          }
+        },
+        "poster": "wallpapers/petals/sakura-dusk/widgets/poster.jpg",
+        "preview": "wallpapers/petals/sakura-dusk/widgets/preview.mp4"
+      }
+    },
+    "morning": {
+      "clean": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/petals/morning/clean/1320x2868.pvt.zip",
+            "bytes": 195923
+          },
+          "1206x2622": {
+            "file": "wallpapers/petals/morning/clean/1206x2622.pvt.zip",
+            "bytes": 200592
+          },
+          "1260x2736": {
+            "file": "wallpapers/petals/morning/clean/1260x2736.pvt.zip",
+            "bytes": 200196
+          },
+          "1290x2796": {
+            "file": "wallpapers/petals/morning/clean/1290x2796.pvt.zip",
+            "bytes": 209731
+          },
+          "1179x2556": {
+            "file": "wallpapers/petals/morning/clean/1179x2556.pvt.zip",
+            "bytes": 199950
+          },
+          "1170x2532": {
+            "file": "wallpapers/petals/morning/clean/1170x2532.pvt.zip",
+            "bytes": 206789
+          }
+        },
+        "poster": "wallpapers/petals/morning/clean/poster.jpg",
+        "preview": "wallpapers/petals/morning/clean/preview.mp4"
+      },
+      "widgets": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/petals/morning/widgets/1320x2868.pvt.zip",
+            "bytes": 195222
+          },
+          "1206x2622": {
+            "file": "wallpapers/petals/morning/widgets/1206x2622.pvt.zip",
+            "bytes": 207436
+          },
+          "1260x2736": {
+            "file": "wallpapers/petals/morning/widgets/1260x2736.pvt.zip",
+            "bytes": 199745
+          },
+          "1290x2796": {
+            "file": "wallpapers/petals/morning/widgets/1290x2796.pvt.zip",
+            "bytes": 206413
+          },
+          "1179x2556": {
+            "file": "wallpapers/petals/morning/widgets/1179x2556.pvt.zip",
+            "bytes": 200823
+          },
+          "1170x2532": {
+            "file": "wallpapers/petals/morning/widgets/1170x2532.pvt.zip",
+            "bytes": 206212
+          }
+        },
+        "poster": "wallpapers/petals/morning/widgets/poster.jpg",
+        "preview": "wallpapers/petals/morning/widgets/preview.mp4"
+      }
+    },
+    "rose": {
+      "clean": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/petals/rose/clean/1320x2868.pvt.zip",
+            "bytes": 413886
+          },
+          "1206x2622": {
+            "file": "wallpapers/petals/rose/clean/1206x2622.pvt.zip",
+            "bytes": 394461
+          },
+          "1260x2736": {
+            "file": "wallpapers/petals/rose/clean/1260x2736.pvt.zip",
+            "bytes": 440819
+          },
+          "1290x2796": {
+            "file": "wallpapers/petals/rose/clean/1290x2796.pvt.zip",
+            "bytes": 427207
+          },
+          "1179x2556": {
+            "file": "wallpapers/petals/rose/clean/1179x2556.pvt.zip",
+            "bytes": 436158
+          },
+          "1170x2532": {
+            "file": "wallpapers/petals/rose/clean/1170x2532.pvt.zip",
+            "bytes": 416844
+          }
+        },
+        "poster": "wallpapers/petals/rose/clean/poster.jpg",
+        "preview": "wallpapers/petals/rose/clean/preview.mp4"
+      },
+      "widgets": {
+        "sizes": {
+          "1320x2868": {
+            "file": "wallpapers/petals/rose/widgets/1320x2868.pvt.zip",
+            "bytes": 402510
+          },
+          "1206x2622": {
+            "file": "wallpapers/petals/rose/widgets/1206x2622.pvt.zip",
+            "bytes": 390886
+          },
+          "1260x2736": {
+            "file": "wallpapers/petals/rose/widgets/1260x2736.pvt.zip",
+            "bytes": 430136
+          },
+          "1290x2796": {
+            "file": "wallpapers/petals/rose/widgets/1290x2796.pvt.zip",
+            "bytes": 436139
+          },
+          "1179x2556": {
+            "file": "wallpapers/petals/rose/widgets/1179x2556.pvt.zip",
+            "bytes": 404525
+          },
+          "1170x2532": {
+            "file": "wallpapers/petals/rose/widgets/1170x2532.pvt.zip",
+            "bytes": 407714
+          }
+        },
+        "poster": "wallpapers/petals/rose/widgets/poster.jpg",
+        "preview": "wallpapers/petals/rose/widgets/preview.mp4"
+      }
+    }
+  }
+}

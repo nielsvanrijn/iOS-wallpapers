@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: ui-serif, "New York", "Iowan Old Style", "Charter", Georgia, serif;
+  --font-clock: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --color-ink: #f4f1ec;
+  --color-mute: #9b968f;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-glow: #e9c9a7;
+}
+
+:root {
+  color-scheme: dark;
+  background: #07070a;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgb(233 201 167 / 0.09), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgb(120 130 255 / 0.06), transparent 60%),
+    #07070a;
+}
+
+::selection { background: rgb(233 201 167 / 0.3); }
