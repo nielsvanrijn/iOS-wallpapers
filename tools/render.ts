@@ -12,12 +12,15 @@ import { SIZES, sizeKey } from '../src/lib/models.ts'
 const ARRANGEMENTS = ['clean', 'widgets']
 
 const root = resolve(import.meta.dirname, '..')
-const { values: only } = parseArgs({ options: { effect: { type: 'string' }, look: { type: 'string' }, arrangement: { type: 'string' }, size: { type: 'string' }, duration: { type: 'string' }, scale: { type: 'string' }, out: { type: 'string' }, make: { type: 'string' } } })
+const { values: only } = parseArgs({ options: { effect: { type: 'string' }, look: { type: 'string' }, arrangement: { type: 'string' }, size: { type: 'string' }, duration: { type: 'string' }, scale: { type: 'string' }, out: { type: 'string' }, make: { type: 'string' }, tail: { type: 'string' }, warp: { type: 'string' }, 'still-at': { type: 'string' } } })
 /** With --out: a one-off render for testing, outside the site and its manifest */
 const out = only.out ? resolve(only.out) : join(root, 'public/wallpapers')
 const tool = join(root, '.build/live-photo')
 const verify = join(root, '.build/verify-live-photo')
 const template = join(root, 'tools/template/live-photo-meta.mov')
+// The lock screen plays only the ~13 frames before the still, slowed down; the wake goes there at 5x speed
+const TAIL = Number(only.tail ?? 13)
+const WARP = Number(only.warp ?? 5)
 /** Downloads are too large for the repo: they go to a GitHub release, uploaded by `npm run publish` */
 const RELEASE = 'https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/'
 const releaseDir = join(root, '.build/release')
@@ -61,14 +64,14 @@ for (const effect of catalog) {
         if (only.size && only.size !== key) continue
         const started = Date.now()
         const frames = mkdtempSync(join(tmpdir(), 'lls-'))
-        const n: number = await page.evaluate(a => (window as any).lls.start(...a), [effect.id, look, arrangement, size.width, size.height, size.scale, only.duration ? Number(only.duration) : undefined] as const)
+        const n: number = await page.evaluate(a => (window as any).lls.start(...a), [effect.id, look, arrangement, size.width, size.height, size.scale, only.duration ? Number(only.duration) : undefined, { tail: TAIL, warp: WARP }] as const)
         for (let i = 0; i < n; i++) {
           const data: string = await page.evaluate(() => (window as any).lls.frame())
           writeFileSync(join(frames, `${String(i).padStart(5, '0')}.png`), Buffer.from(data.slice(data.indexOf(',') + 1), 'base64'))
         }
         const name = `${effect.id}-${look}${arrangement === 'widgets' ? '-widgets' : ''}-${key}${only.duration ? `-${only.duration}s` : ''}`
         const bundle = join(frames, `${name}.pvt`)
-        sh(tool, ['make', '--frames', frames, '--template', template, '--out', bundle, '--fps', '60', '--still-at', '0.5', ...(only.make?.split(' ') ?? [])])
+        sh(tool, ['make', '--frames', frames, '--template', template, '--out', bundle, '--fps', '60', '--still-at', only['still-at'] ?? '1', ...(only.make?.split(' ') ?? [])])
         sh(verify, [join(bundle, `${name}.HEIC`), join(bundle, `${name}.MOV`)])
         const zip = join(only.out ? dir : releaseDir, `${name}.pvt.zip`)
         mkdirSync(dirname(zip), { recursive: true })
@@ -79,7 +82,8 @@ for (const effect of catalog) {
         if (key === PREVIEW && !only.out) {
           const last = join(frames, `${String(n - 1).padStart(5, '0')}.png`)
           sh('ffmpeg', ['-y', '-v', 'error', '-i', last, '-vf', 'scale=604:-2', '-q:v', '3', join(dir, 'poster.jpg')])
-          sh('ffmpeg', ['-y', '-v', 'error', '-framerate', '60', '-i', join(frames, '%05d.png'), '-vf', 'scale=604:-2,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', join(dir, 'preview.mp4')])
+          // The preview shows what the lock screen plays: the tail before the still, slowed down
+          sh('ffmpeg', ['-y', '-v', 'error', '-framerate', '16', '-start_number', String(Math.max(0, n - TAIL)), '-i', join(frames, '%05d.png'), '-r', '60', '-vf', 'scale=604:-2,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', join(dir, 'preview.mp4')])
           entry.poster = `wallpapers/${path}/poster.jpg`
           entry.preview = `wallpapers/${path}/preview.mp4`
         }
