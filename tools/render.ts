@@ -18,8 +18,11 @@ const out = only.out ? resolve(only.out) : join(root, 'public/wallpapers')
 const tool = join(root, '.build/live-photo')
 const verify = join(root, '.build/verify-live-photo')
 const template = join(root, 'tools/template/live-photo-meta.mov')
-// The lock screen plays only the ~13 frames before the still, slowed down; the wake goes there at 5x speed
-const TAIL = Number(only.tail ?? 13)
+// Shaped like the Live Photos wallpaper apps ship: 0.8 s at 60 fps, the whole clip sped up from the wake,
+// the still at 0.5 s. The lock screen plays only the ~13 frames before the still, slowed down.
+const DURATION = Number(only.duration ?? 0.8)
+const STILL_AT = Number(only['still-at'] ?? 0.625)
+const TAIL = only.tail ? Number(only.tail) : undefined
 const WARP = Number(only.warp ?? 5)
 /** Downloads are too large for the repo: they go to a GitHub release, uploaded by `npm run publish` */
 const RELEASE = 'https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/'
@@ -64,14 +67,14 @@ for (const effect of catalog) {
         if (only.size && only.size !== key) continue
         const started = Date.now()
         const frames = mkdtempSync(join(tmpdir(), 'lls-'))
-        const n: number = await page.evaluate(a => (window as any).lls.start(...a), [effect.id, look, arrangement, size.width, size.height, size.scale, only.duration ? Number(only.duration) : undefined, { tail: TAIL, warp: WARP }] as const)
+        const n: number = await page.evaluate(a => (window as any).lls.start(...a), [effect.id, look, arrangement, size.width, size.height, size.scale, DURATION, { tail: TAIL, warp: WARP }] as const)
         for (let i = 0; i < n; i++) {
           const data: string = await page.evaluate(() => (window as any).lls.frame())
           writeFileSync(join(frames, `${String(i).padStart(5, '0')}.png`), Buffer.from(data.slice(data.indexOf(',') + 1), 'base64'))
         }
         const name = `${effect.id}-${look}${arrangement === 'widgets' ? '-widgets' : ''}-${key}${only.duration ? `-${only.duration}s` : ''}`
         const bundle = join(frames, `${name}.pvt`)
-        sh(tool, ['make', '--frames', frames, '--template', template, '--out', bundle, '--fps', '60', '--still-at', only['still-at'] ?? '1', ...(only.make?.split(' ') ?? [])])
+        sh(tool, ['make', '--frames', frames, '--template', template, '--out', bundle, '--fps', '60', '--still-at', String(STILL_AT), ...(only.make?.split(' ') ?? [])])
         sh(verify, [join(bundle, `${name}.HEIC`), join(bundle, `${name}.MOV`)])
         const zip = join(only.out ? dir : releaseDir, `${name}.pvt.zip`)
         mkdirSync(dirname(zip), { recursive: true })
@@ -80,10 +83,18 @@ for (const effect of catalog) {
         sh('zip', ['-0', '-qrX', zip, `${name}.pvt`], frames)
         entry.sizes[key] = { file: `${RELEASE}${name}.pvt.zip`, bytes: statSync(zip).size }
         if (key === PREVIEW && !only.out) {
-          const last = join(frames, `${String(n - 1).padStart(5, '0')}.png`)
-          sh('ffmpeg', ['-y', '-v', 'error', '-i', last, '-vf', 'scale=604:-2', '-q:v', '3', join(dir, 'poster.jpg')])
-          // The preview shows what the lock screen plays: the tail before the still, slowed down
-          sh('ffmpeg', ['-y', '-v', 'error', '-framerate', '16', '-start_number', String(Math.max(0, n - TAIL)), '-i', join(frames, '%05d.png'), '-r', '60', '-vf', 'scale=604:-2,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', join(dir, 'preview.mp4')])
+          const still = Math.min(Math.round(STILL_AT * n), n - 1)
+          sh('ffmpeg', ['-y', '-v', 'error', '-i', join(frames, `${String(still).padStart(5, '0')}.png`), '-vf', 'scale=604:-2', '-q:v', '3', join(dir, 'poster.jpg')])
+          // The site preview plays the same motion at its real speed, rendered small
+          const clip = mkdtempSync(join(tmpdir(), 'lls-'))
+          const pw = 604, ph = Math.round(pw * size.height / size.width / 2) * 2
+          const m: number = await page.evaluate(a => (window as any).lls.start(...a), [effect.id, look, arrangement, pw, ph, size.scale * pw / size.width, DURATION * WARP, { tail: TAIL && TAIL * WARP, warp: 1 }] as const)
+          for (let i = 0; i < m; i++) {
+            const data: string = await page.evaluate(() => (window as any).lls.frame())
+            writeFileSync(join(clip, `${String(i).padStart(5, '0')}.png`), Buffer.from(data.slice(data.indexOf(',') + 1), 'base64'))
+          }
+          sh('ffmpeg', ['-y', '-v', 'error', '-framerate', '60', '-i', join(clip, '%05d.png'), '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', join(dir, 'preview.mp4')])
+          rmSync(clip, { recursive: true, force: true })
           entry.poster = `wallpapers/${path}/poster.jpg`
           entry.preview = `wallpapers/${path}/preview.mp4`
         }
