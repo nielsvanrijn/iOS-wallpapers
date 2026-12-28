@@ -31,8 +31,10 @@ function createBloom(init: SceneInit): Scene {
   }
   // A wreath round the clock, as the lab grows one round an element; with widgets it takes in the widget row
   const { widgets, buttons } = lockLayout(width, height)
-  const top = clock.y - clock.hh
-  const bottom = init.arrangement === 'widgets' ? widgets.y + widgets.hh : clock.y + clock.hh
+  // Flowers grow past the bed edge, so drop the wreath clear of the dynamic island.
+  const drop = 36 * width / 393
+  const top = clock.y - clock.hh + drop
+  const bottom = (init.arrangement === 'widgets' ? widgets.y + widgets.hh : clock.y + clock.hh) + drop
   const crown = { x: width / 2, y: (top + bottom) / 2, hw: Math.min(clock.hw, widgets.hw) + 6, hh: (bottom - top) / 2 }
   const beds = [bedOf(crown, 26 * width / 393, t.k)]
   if (t.buttons) for (const b of buttons) beds.push(bedOf(b, b.hw, t.k * 0.8))
