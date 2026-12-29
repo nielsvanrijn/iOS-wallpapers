@@ -2,372 +2,60 @@
   "topography": {
     "classic": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-1320x2868.pvt.zip",
-            "bytes": 1105370
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-1206x2622.pvt.zip",
-            "bytes": 1053010
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-1260x2736.pvt.zip",
-            "bytes": 1065469
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-1290x2796.pvt.zip",
-            "bytes": 1085140
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-1179x2556.pvt.zip",
-            "bytes": 1032702
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-1170x2532.pvt.zip",
-            "bytes": 1028242
-          }
-        },
         "poster": "wallpapers/topography/classic/clean/poster.jpg",
         "preview": "wallpapers/topography/classic/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-widgets-1320x2868.pvt.zip",
-            "bytes": 1012701
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-widgets-1206x2622.pvt.zip",
-            "bytes": 964977
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-widgets-1260x2736.pvt.zip",
-            "bytes": 992720
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-widgets-1290x2796.pvt.zip",
-            "bytes": 1007533
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-widgets-1179x2556.pvt.zip",
-            "bytes": 951583
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-classic-widgets-1170x2532.pvt.zip",
-            "bytes": 948424
-          }
-        },
         "poster": "wallpapers/topography/classic/widgets/poster.jpg",
         "preview": "wallpapers/topography/classic/widgets/preview.mp4"
       }
     },
     "fine": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-1320x2868.pvt.zip",
-            "bytes": 1538677
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-1206x2622.pvt.zip",
-            "bytes": 1435811
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-1260x2736.pvt.zip",
-            "bytes": 1477801
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-1290x2796.pvt.zip",
-            "bytes": 1501890
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-1179x2556.pvt.zip",
-            "bytes": 1425020
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-1170x2532.pvt.zip",
-            "bytes": 1405477
-          }
-        },
         "poster": "wallpapers/topography/fine/clean/poster.jpg",
         "preview": "wallpapers/topography/fine/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-widgets-1320x2868.pvt.zip",
-            "bytes": 1361506
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-widgets-1206x2622.pvt.zip",
-            "bytes": 1263304
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-widgets-1260x2736.pvt.zip",
-            "bytes": 1317593
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-widgets-1290x2796.pvt.zip",
-            "bytes": 1336815
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-widgets-1179x2556.pvt.zip",
-            "bytes": 1257001
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-fine-widgets-1170x2532.pvt.zip",
-            "bytes": 1252589
-          }
-        },
         "poster": "wallpapers/topography/fine/widgets/poster.jpg",
         "preview": "wallpapers/topography/fine/widgets/preview.mp4"
       }
     },
     "broad": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-1320x2868.pvt.zip",
-            "bytes": 808577
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-1206x2622.pvt.zip",
-            "bytes": 790067
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-1260x2736.pvt.zip",
-            "bytes": 796249
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-1290x2796.pvt.zip",
-            "bytes": 805885
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-1179x2556.pvt.zip",
-            "bytes": 807111
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-1170x2532.pvt.zip",
-            "bytes": 800907
-          }
-        },
         "poster": "wallpapers/topography/broad/clean/poster.jpg",
         "preview": "wallpapers/topography/broad/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-widgets-1320x2868.pvt.zip",
-            "bytes": 675017
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-widgets-1206x2622.pvt.zip",
-            "bytes": 618586
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-widgets-1260x2736.pvt.zip",
-            "bytes": 655839
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-widgets-1290x2796.pvt.zip",
-            "bytes": 678202
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-widgets-1179x2556.pvt.zip",
-            "bytes": 620992
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-broad-widgets-1170x2532.pvt.zip",
-            "bytes": 617375
-          }
-        },
         "poster": "wallpapers/topography/broad/widgets/poster.jpg",
         "preview": "wallpapers/topography/broad/widgets/preview.mp4"
       }
     },
     "summit": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-1320x2868.pvt.zip",
-            "bytes": 1148076
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-1206x2622.pvt.zip",
-            "bytes": 1076491
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-1260x2736.pvt.zip",
-            "bytes": 1107233
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-1290x2796.pvt.zip",
-            "bytes": 1124976
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-1179x2556.pvt.zip",
-            "bytes": 1060212
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-1170x2532.pvt.zip",
-            "bytes": 1053493
-          }
-        },
         "poster": "wallpapers/topography/summit/clean/poster.jpg",
         "preview": "wallpapers/topography/summit/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-widgets-1320x2868.pvt.zip",
-            "bytes": 1062489
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-widgets-1206x2622.pvt.zip",
-            "bytes": 1009486
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-widgets-1260x2736.pvt.zip",
-            "bytes": 1037675
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-widgets-1290x2796.pvt.zip",
-            "bytes": 1053865
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-widgets-1179x2556.pvt.zip",
-            "bytes": 996180
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-summit-widgets-1170x2532.pvt.zip",
-            "bytes": 986212
-          }
-        },
         "poster": "wallpapers/topography/summit/widgets/poster.jpg",
         "preview": "wallpapers/topography/summit/widgets/preview.mp4"
       }
     },
     "surge": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-1320x2868.pvt.zip",
-            "bytes": 934140
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-1206x2622.pvt.zip",
-            "bytes": 891256
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-1260x2736.pvt.zip",
-            "bytes": 914132
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-1290x2796.pvt.zip",
-            "bytes": 927757
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-1179x2556.pvt.zip",
-            "bytes": 885053
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-1170x2532.pvt.zip",
-            "bytes": 881751
-          }
-        },
         "poster": "wallpapers/topography/surge/clean/poster.jpg",
         "preview": "wallpapers/topography/surge/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-widgets-1320x2868.pvt.zip",
-            "bytes": 859617
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-widgets-1206x2622.pvt.zip",
-            "bytes": 830259
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-widgets-1260x2736.pvt.zip",
-            "bytes": 843185
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-widgets-1290x2796.pvt.zip",
-            "bytes": 845743
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-widgets-1179x2556.pvt.zip",
-            "bytes": 825493
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-surge-widgets-1170x2532.pvt.zip",
-            "bytes": 823208
-          }
-        },
         "poster": "wallpapers/topography/surge/widgets/poster.jpg",
         "preview": "wallpapers/topography/surge/widgets/preview.mp4"
       }
     },
     "ripple": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-1320x2868.pvt.zip",
-            "bytes": 1467491
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-1206x2622.pvt.zip",
-            "bytes": 1307781
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-1260x2736.pvt.zip",
-            "bytes": 1380702
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-1290x2796.pvt.zip",
-            "bytes": 1427153
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-1179x2556.pvt.zip",
-            "bytes": 1292571
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-1170x2532.pvt.zip",
-            "bytes": 1282919
-          }
-        },
         "poster": "wallpapers/topography/ripple/clean/poster.jpg",
         "preview": "wallpapers/topography/ripple/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-widgets-1320x2868.pvt.zip",
-            "bytes": 1276841
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-widgets-1206x2622.pvt.zip",
-            "bytes": 1161769
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-widgets-1260x2736.pvt.zip",
-            "bytes": 1208159
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-widgets-1290x2796.pvt.zip",
-            "bytes": 1242339
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-widgets-1179x2556.pvt.zip",
-            "bytes": 1141242
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/topography-ripple-widgets-1170x2532.pvt.zip",
-            "bytes": 1136888
-          }
-        },
         "poster": "wallpapers/topography/ripple/widgets/poster.jpg",
         "preview": "wallpapers/topography/ripple/widgets/preview.mp4"
       }
@@ -376,372 +64,60 @@
   "bloom": {
     "blossom": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-1320x2868.pvt.zip",
-            "bytes": 821147
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-1206x2622.pvt.zip",
-            "bytes": 805945
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-1260x2736.pvt.zip",
-            "bytes": 827572
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-1290x2796.pvt.zip",
-            "bytes": 823458
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-1179x2556.pvt.zip",
-            "bytes": 795590
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-1170x2532.pvt.zip",
-            "bytes": 796136
-          }
-        },
         "poster": "wallpapers/bloom/blossom/clean/poster.jpg",
         "preview": "wallpapers/bloom/blossom/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-widgets-1320x2868.pvt.zip",
-            "bytes": 872524
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-widgets-1206x2622.pvt.zip",
-            "bytes": 836723
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-widgets-1260x2736.pvt.zip",
-            "bytes": 833226
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-widgets-1290x2796.pvt.zip",
-            "bytes": 855832
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-widgets-1179x2556.pvt.zip",
-            "bytes": 836778
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-widgets-1170x2532.pvt.zip",
-            "bytes": 826824
-          }
-        },
         "poster": "wallpapers/bloom/blossom/widgets/poster.jpg",
         "preview": "wallpapers/bloom/blossom/widgets/preview.mp4"
       }
     },
     "rose": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-1320x2868.pvt.zip",
-            "bytes": 848669
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-1206x2622.pvt.zip",
-            "bytes": 821084
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-1260x2736.pvt.zip",
-            "bytes": 816132
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-1290x2796.pvt.zip",
-            "bytes": 854520
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-1179x2556.pvt.zip",
-            "bytes": 857130
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-1170x2532.pvt.zip",
-            "bytes": 820873
-          }
-        },
         "poster": "wallpapers/bloom/rose/clean/poster.jpg",
         "preview": "wallpapers/bloom/rose/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-widgets-1320x2868.pvt.zip",
-            "bytes": 862548
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-widgets-1206x2622.pvt.zip",
-            "bytes": 866996
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-widgets-1260x2736.pvt.zip",
-            "bytes": 894555
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-widgets-1290x2796.pvt.zip",
-            "bytes": 898716
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-widgets-1179x2556.pvt.zip",
-            "bytes": 851680
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-widgets-1170x2532.pvt.zip",
-            "bytes": 851250
-          }
-        },
         "poster": "wallpapers/bloom/rose/widgets/poster.jpg",
         "preview": "wallpapers/bloom/rose/widgets/preview.mp4"
       }
     },
     "blossom-corners": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-1320x2868.pvt.zip",
-            "bytes": 803750
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-1206x2622.pvt.zip",
-            "bytes": 811996
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-1260x2736.pvt.zip",
-            "bytes": 812960
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-1290x2796.pvt.zip",
-            "bytes": 811348
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-1179x2556.pvt.zip",
-            "bytes": 818548
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-1170x2532.pvt.zip",
-            "bytes": 813138
-          }
-        },
         "poster": "wallpapers/bloom/blossom-corners/clean/poster.jpg",
         "preview": "wallpapers/bloom/blossom-corners/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-widgets-1320x2868.pvt.zip",
-            "bytes": 874890
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-widgets-1206x2622.pvt.zip",
-            "bytes": 878921
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-widgets-1260x2736.pvt.zip",
-            "bytes": 884511
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-widgets-1290x2796.pvt.zip",
-            "bytes": 876635
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-widgets-1179x2556.pvt.zip",
-            "bytes": 878318
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-blossom-corners-widgets-1170x2532.pvt.zip",
-            "bytes": 808413
-          }
-        },
         "poster": "wallpapers/bloom/blossom-corners/widgets/poster.jpg",
         "preview": "wallpapers/bloom/blossom-corners/widgets/preview.mp4"
       }
     },
     "rose-corners": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-1320x2868.pvt.zip",
-            "bytes": 480489
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-1206x2622.pvt.zip",
-            "bytes": 472936
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-1260x2736.pvt.zip",
-            "bytes": 512334
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-1290x2796.pvt.zip",
-            "bytes": 500236
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-1179x2556.pvt.zip",
-            "bytes": 510138
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-1170x2532.pvt.zip",
-            "bytes": 507268
-          }
-        },
         "poster": "wallpapers/bloom/rose-corners/clean/poster.jpg",
         "preview": "wallpapers/bloom/rose-corners/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-widgets-1320x2868.pvt.zip",
-            "bytes": 599537
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-widgets-1206x2622.pvt.zip",
-            "bytes": 569821
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-widgets-1260x2736.pvt.zip",
-            "bytes": 574809
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-widgets-1290x2796.pvt.zip",
-            "bytes": 600282
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-widgets-1179x2556.pvt.zip",
-            "bytes": 598207
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-rose-corners-widgets-1170x2532.pvt.zip",
-            "bytes": 600549
-          }
-        },
         "poster": "wallpapers/bloom/rose-corners/widgets/poster.jpg",
         "preview": "wallpapers/bloom/rose-corners/widgets/preview.mp4"
       }
     },
     "storm": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-1320x2868.pvt.zip",
-            "bytes": 825786
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-1206x2622.pvt.zip",
-            "bytes": 791759
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-1260x2736.pvt.zip",
-            "bytes": 789994
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-1290x2796.pvt.zip",
-            "bytes": 824736
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-1179x2556.pvt.zip",
-            "bytes": 783787
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-1170x2532.pvt.zip",
-            "bytes": 777469
-          }
-        },
         "poster": "wallpapers/bloom/storm/clean/poster.jpg",
         "preview": "wallpapers/bloom/storm/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-widgets-1320x2868.pvt.zip",
-            "bytes": 834116
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-widgets-1206x2622.pvt.zip",
-            "bytes": 812406
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-widgets-1260x2736.pvt.zip",
-            "bytes": 836838
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-widgets-1290x2796.pvt.zip",
-            "bytes": 827192
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-widgets-1179x2556.pvt.zip",
-            "bytes": 804725
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-storm-widgets-1170x2532.pvt.zip",
-            "bytes": 803975
-          }
-        },
         "poster": "wallpapers/bloom/storm/widgets/poster.jpg",
         "preview": "wallpapers/bloom/storm/widgets/preview.mp4"
       }
     },
     "grand": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-1320x2868.pvt.zip",
-            "bytes": 763747
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-1206x2622.pvt.zip",
-            "bytes": 796247
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-1260x2736.pvt.zip",
-            "bytes": 732811
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-1290x2796.pvt.zip",
-            "bytes": 727949
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-1179x2556.pvt.zip",
-            "bytes": 806918
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-1170x2532.pvt.zip",
-            "bytes": 778487
-          }
-        },
         "poster": "wallpapers/bloom/grand/clean/poster.jpg",
         "preview": "wallpapers/bloom/grand/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-widgets-1320x2868.pvt.zip",
-            "bytes": 877140
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-widgets-1206x2622.pvt.zip",
-            "bytes": 801938
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-widgets-1260x2736.pvt.zip",
-            "bytes": 858336
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-widgets-1290x2796.pvt.zip",
-            "bytes": 834282
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-widgets-1179x2556.pvt.zip",
-            "bytes": 823086
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/bloom-grand-widgets-1170x2532.pvt.zip",
-            "bytes": 826492
-          }
-        },
         "poster": "wallpapers/bloom/grand/widgets/poster.jpg",
         "preview": "wallpapers/bloom/grand/widgets/preview.mp4"
       }
@@ -750,372 +126,60 @@
   "ink": {
     "drops": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-1320x2868.pvt.zip",
-            "bytes": 1051500
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-1206x2622.pvt.zip",
-            "bytes": 997301
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-1260x2736.pvt.zip",
-            "bytes": 1020777
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-1290x2796.pvt.zip",
-            "bytes": 1038483
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-1179x2556.pvt.zip",
-            "bytes": 988411
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-1170x2532.pvt.zip",
-            "bytes": 980865
-          }
-        },
         "poster": "wallpapers/ink/drops/clean/poster.jpg",
         "preview": "wallpapers/ink/drops/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-widgets-1320x2868.pvt.zip",
-            "bytes": 1021418
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-widgets-1206x2622.pvt.zip",
-            "bytes": 958970
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-widgets-1260x2736.pvt.zip",
-            "bytes": 995717
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-widgets-1290x2796.pvt.zip",
-            "bytes": 998777
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-widgets-1179x2556.pvt.zip",
-            "bytes": 957354
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-drops-widgets-1170x2532.pvt.zip",
-            "bytes": 949412
-          }
-        },
         "poster": "wallpapers/ink/drops/widgets/poster.jpg",
         "preview": "wallpapers/ink/drops/widgets/preview.mp4"
       }
     },
     "bloom": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-1320x2868.pvt.zip",
-            "bytes": 847753
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-1206x2622.pvt.zip",
-            "bytes": 800780
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-1260x2736.pvt.zip",
-            "bytes": 820333
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-1290x2796.pvt.zip",
-            "bytes": 828260
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-1179x2556.pvt.zip",
-            "bytes": 786441
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-1170x2532.pvt.zip",
-            "bytes": 785522
-          }
-        },
         "poster": "wallpapers/ink/bloom/clean/poster.jpg",
         "preview": "wallpapers/ink/bloom/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-widgets-1320x2868.pvt.zip",
-            "bytes": 849611
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-widgets-1206x2622.pvt.zip",
-            "bytes": 792273
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-widgets-1260x2736.pvt.zip",
-            "bytes": 824405
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-widgets-1290x2796.pvt.zip",
-            "bytes": 841566
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-widgets-1179x2556.pvt.zip",
-            "bytes": 780163
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-bloom-widgets-1170x2532.pvt.zip",
-            "bytes": 774697
-          }
-        },
         "poster": "wallpapers/ink/bloom/widgets/poster.jpg",
         "preview": "wallpapers/ink/bloom/widgets/preview.mp4"
       }
     },
     "scatter": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-1320x2868.pvt.zip",
-            "bytes": 1008629
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-1206x2622.pvt.zip",
-            "bytes": 959553
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-1260x2736.pvt.zip",
-            "bytes": 984111
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-1290x2796.pvt.zip",
-            "bytes": 1002409
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-1179x2556.pvt.zip",
-            "bytes": 953043
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-1170x2532.pvt.zip",
-            "bytes": 949296
-          }
-        },
         "poster": "wallpapers/ink/scatter/clean/poster.jpg",
         "preview": "wallpapers/ink/scatter/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-widgets-1320x2868.pvt.zip",
-            "bytes": 971627
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-widgets-1206x2622.pvt.zip",
-            "bytes": 927068
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-widgets-1260x2736.pvt.zip",
-            "bytes": 951520
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-widgets-1290x2796.pvt.zip",
-            "bytes": 961692
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-widgets-1179x2556.pvt.zip",
-            "bytes": 916637
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-scatter-widgets-1170x2532.pvt.zip",
-            "bytes": 908425
-          }
-        },
         "poster": "wallpapers/ink/scatter/widgets/poster.jpg",
         "preview": "wallpapers/ink/scatter/widgets/preview.mp4"
       }
     },
     "swirl": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-1320x2868.pvt.zip",
-            "bytes": 1216571
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-1206x2622.pvt.zip",
-            "bytes": 1082529
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-1260x2736.pvt.zip",
-            "bytes": 1146325
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-1290x2796.pvt.zip",
-            "bytes": 1204353
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-1179x2556.pvt.zip",
-            "bytes": 1078561
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-1170x2532.pvt.zip",
-            "bytes": 1078973
-          }
-        },
         "poster": "wallpapers/ink/swirl/clean/poster.jpg",
         "preview": "wallpapers/ink/swirl/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-widgets-1320x2868.pvt.zip",
-            "bytes": 1093039
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-widgets-1206x2622.pvt.zip",
-            "bytes": 1011253
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-widgets-1260x2736.pvt.zip",
-            "bytes": 1043376
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-widgets-1290x2796.pvt.zip",
-            "bytes": 1105827
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-widgets-1179x2556.pvt.zip",
-            "bytes": 1005496
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-swirl-widgets-1170x2532.pvt.zip",
-            "bytes": 1007799
-          }
-        },
         "poster": "wallpapers/ink/swirl/widgets/poster.jpg",
         "preview": "wallpapers/ink/swirl/widgets/preview.mp4"
       }
     },
     "sink": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-1320x2868.pvt.zip",
-            "bytes": 958970
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-1206x2622.pvt.zip",
-            "bytes": 912668
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-1260x2736.pvt.zip",
-            "bytes": 935176
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-1290x2796.pvt.zip",
-            "bytes": 946197
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-1179x2556.pvt.zip",
-            "bytes": 902946
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-1170x2532.pvt.zip",
-            "bytes": 896725
-          }
-        },
         "poster": "wallpapers/ink/sink/clean/poster.jpg",
         "preview": "wallpapers/ink/sink/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-widgets-1320x2868.pvt.zip",
-            "bytes": 930119
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-widgets-1206x2622.pvt.zip",
-            "bytes": 896407
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-widgets-1260x2736.pvt.zip",
-            "bytes": 918038
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-widgets-1290x2796.pvt.zip",
-            "bytes": 928867
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-widgets-1179x2556.pvt.zip",
-            "bytes": 894161
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-sink-widgets-1170x2532.pvt.zip",
-            "bytes": 890713
-          }
-        },
         "poster": "wallpapers/ink/sink/widgets/poster.jpg",
         "preview": "wallpapers/ink/sink/widgets/preview.mp4"
       }
     },
     "rise": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-1320x2868.pvt.zip",
-            "bytes": 1077164
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-1206x2622.pvt.zip",
-            "bytes": 1027262
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-1260x2736.pvt.zip",
-            "bytes": 1047756
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-1290x2796.pvt.zip",
-            "bytes": 1063525
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-1179x2556.pvt.zip",
-            "bytes": 996973
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-1170x2532.pvt.zip",
-            "bytes": 985681
-          }
-        },
         "poster": "wallpapers/ink/rise/clean/poster.jpg",
         "preview": "wallpapers/ink/rise/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-widgets-1320x2868.pvt.zip",
-            "bytes": 1018991
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-widgets-1206x2622.pvt.zip",
-            "bytes": 978773
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-widgets-1260x2736.pvt.zip",
-            "bytes": 1000327
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-widgets-1290x2796.pvt.zip",
-            "bytes": 1014025
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-widgets-1179x2556.pvt.zip",
-            "bytes": 962408
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/ink-rise-widgets-1170x2532.pvt.zip",
-            "bytes": 954520
-          }
-        },
         "poster": "wallpapers/ink/rise/widgets/poster.jpg",
         "preview": "wallpapers/ink/rise/widgets/preview.mp4"
       }
@@ -1124,372 +188,60 @@
   "smoke": {
     "threads": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-1320x2868.pvt.zip",
-            "bytes": 940432
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-1206x2622.pvt.zip",
-            "bytes": 908665
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-1260x2736.pvt.zip",
-            "bytes": 917603
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-1290x2796.pvt.zip",
-            "bytes": 926350
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-1179x2556.pvt.zip",
-            "bytes": 901618
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-1170x2532.pvt.zip",
-            "bytes": 906830
-          }
-        },
         "poster": "wallpapers/smoke/threads/clean/poster.jpg",
         "preview": "wallpapers/smoke/threads/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-widgets-1320x2868.pvt.zip",
-            "bytes": 896659
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-widgets-1206x2622.pvt.zip",
-            "bytes": 870118
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-widgets-1260x2736.pvt.zip",
-            "bytes": 870941
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-widgets-1290x2796.pvt.zip",
-            "bytes": 876189
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-widgets-1179x2556.pvt.zip",
-            "bytes": 850852
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-threads-widgets-1170x2532.pvt.zip",
-            "bytes": 835203
-          }
-        },
         "poster": "wallpapers/smoke/threads/widgets/poster.jpg",
         "preview": "wallpapers/smoke/threads/widgets/preview.mp4"
       }
     },
     "incense": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-1320x2868.pvt.zip",
-            "bytes": 816972
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-1206x2622.pvt.zip",
-            "bytes": 801625
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-1260x2736.pvt.zip",
-            "bytes": 801226
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-1290x2796.pvt.zip",
-            "bytes": 796904
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-1179x2556.pvt.zip",
-            "bytes": 800945
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-1170x2532.pvt.zip",
-            "bytes": 790852
-          }
-        },
         "poster": "wallpapers/smoke/incense/clean/poster.jpg",
         "preview": "wallpapers/smoke/incense/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-widgets-1320x2868.pvt.zip",
-            "bytes": 792330
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-widgets-1206x2622.pvt.zip",
-            "bytes": 774215
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-widgets-1260x2736.pvt.zip",
-            "bytes": 781176
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-widgets-1290x2796.pvt.zip",
-            "bytes": 786411
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-widgets-1179x2556.pvt.zip",
-            "bytes": 771207
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-incense-widgets-1170x2532.pvt.zip",
-            "bytes": 765990
-          }
-        },
         "poster": "wallpapers/smoke/incense/widgets/poster.jpg",
         "preview": "wallpapers/smoke/incense/widgets/preview.mp4"
       }
     },
     "blaze": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-1320x2868.pvt.zip",
-            "bytes": 950133
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-1206x2622.pvt.zip",
-            "bytes": 919436
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-1260x2736.pvt.zip",
-            "bytes": 935651
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-1290x2796.pvt.zip",
-            "bytes": 950700
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-1179x2556.pvt.zip",
-            "bytes": 905917
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-1170x2532.pvt.zip",
-            "bytes": 893933
-          }
-        },
         "poster": "wallpapers/smoke/blaze/clean/poster.jpg",
         "preview": "wallpapers/smoke/blaze/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-widgets-1320x2868.pvt.zip",
-            "bytes": 929793
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-widgets-1206x2622.pvt.zip",
-            "bytes": 891502
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-widgets-1260x2736.pvt.zip",
-            "bytes": 911159
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-widgets-1290x2796.pvt.zip",
-            "bytes": 927102
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-widgets-1179x2556.pvt.zip",
-            "bytes": 898404
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-blaze-widgets-1170x2532.pvt.zip",
-            "bytes": 882336
-          }
-        },
         "poster": "wallpapers/smoke/blaze/widgets/poster.jpg",
         "preview": "wallpapers/smoke/blaze/widgets/preview.mp4"
       }
     },
     "drift": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-1320x2868.pvt.zip",
-            "bytes": 849416
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-1206x2622.pvt.zip",
-            "bytes": 823196
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-1260x2736.pvt.zip",
-            "bytes": 827431
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-1290x2796.pvt.zip",
-            "bytes": 835583
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-1179x2556.pvt.zip",
-            "bytes": 823806
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-1170x2532.pvt.zip",
-            "bytes": 824011
-          }
-        },
         "poster": "wallpapers/smoke/drift/clean/poster.jpg",
         "preview": "wallpapers/smoke/drift/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-widgets-1320x2868.pvt.zip",
-            "bytes": 856161
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-widgets-1206x2622.pvt.zip",
-            "bytes": 826617
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-widgets-1260x2736.pvt.zip",
-            "bytes": 844525
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-widgets-1290x2796.pvt.zip",
-            "bytes": 845020
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-widgets-1179x2556.pvt.zip",
-            "bytes": 833597
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-drift-widgets-1170x2532.pvt.zip",
-            "bytes": 826276
-          }
-        },
         "poster": "wallpapers/smoke/drift/widgets/poster.jpg",
         "preview": "wallpapers/smoke/drift/widgets/preview.mp4"
       }
     },
     "twin": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-1320x2868.pvt.zip",
-            "bytes": 865490
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-1206x2622.pvt.zip",
-            "bytes": 840996
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-1260x2736.pvt.zip",
-            "bytes": 854091
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-1290x2796.pvt.zip",
-            "bytes": 850143
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-1179x2556.pvt.zip",
-            "bytes": 829455
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-1170x2532.pvt.zip",
-            "bytes": 828850
-          }
-        },
         "poster": "wallpapers/smoke/twin/clean/poster.jpg",
         "preview": "wallpapers/smoke/twin/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-widgets-1320x2868.pvt.zip",
-            "bytes": 839899
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-widgets-1206x2622.pvt.zip",
-            "bytes": 801795
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-widgets-1260x2736.pvt.zip",
-            "bytes": 803354
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-widgets-1290x2796.pvt.zip",
-            "bytes": 805032
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-widgets-1179x2556.pvt.zip",
-            "bytes": 770711
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-twin-widgets-1170x2532.pvt.zip",
-            "bytes": 776655
-          }
-        },
         "poster": "wallpapers/smoke/twin/widgets/poster.jpg",
         "preview": "wallpapers/smoke/twin/widgets/preview.mp4"
       }
     },
     "fog": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-1320x2868.pvt.zip",
-            "bytes": 914991
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-1206x2622.pvt.zip",
-            "bytes": 881100
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-1260x2736.pvt.zip",
-            "bytes": 910788
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-1290x2796.pvt.zip",
-            "bytes": 917180
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-1179x2556.pvt.zip",
-            "bytes": 865817
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-1170x2532.pvt.zip",
-            "bytes": 870478
-          }
-        },
         "poster": "wallpapers/smoke/fog/clean/poster.jpg",
         "preview": "wallpapers/smoke/fog/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-widgets-1320x2868.pvt.zip",
-            "bytes": 934373
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-widgets-1206x2622.pvt.zip",
-            "bytes": 896506
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-widgets-1260x2736.pvt.zip",
-            "bytes": 918933
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-widgets-1290x2796.pvt.zip",
-            "bytes": 920688
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-widgets-1179x2556.pvt.zip",
-            "bytes": 889410
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/smoke-fog-widgets-1170x2532.pvt.zip",
-            "bytes": 879856
-          }
-        },
         "poster": "wallpapers/smoke/fog/widgets/poster.jpg",
         "preview": "wallpapers/smoke/fog/widgets/preview.mp4"
       }
@@ -1498,372 +250,60 @@
   "electric": {
     "arcs": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-1320x2868.pvt.zip",
-            "bytes": 203211
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-1206x2622.pvt.zip",
-            "bytes": 208699
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-1260x2736.pvt.zip",
-            "bytes": 207773
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-1290x2796.pvt.zip",
-            "bytes": 208172
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-1179x2556.pvt.zip",
-            "bytes": 220902
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-1170x2532.pvt.zip",
-            "bytes": 222364
-          }
-        },
         "poster": "wallpapers/electric/arcs/clean/poster.jpg",
         "preview": "wallpapers/electric/arcs/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-widgets-1320x2868.pvt.zip",
-            "bytes": 203307
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-widgets-1206x2622.pvt.zip",
-            "bytes": 208797
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-widgets-1260x2736.pvt.zip",
-            "bytes": 207869
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-widgets-1290x2796.pvt.zip",
-            "bytes": 208268
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-widgets-1179x2556.pvt.zip",
-            "bytes": 220998
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-arcs-widgets-1170x2532.pvt.zip",
-            "bytes": 222460
-          }
-        },
         "poster": "wallpapers/electric/arcs/widgets/poster.jpg",
         "preview": "wallpapers/electric/arcs/widgets/preview.mp4"
       }
     },
     "forked": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-1320x2868.pvt.zip",
-            "bytes": 230293
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-1206x2622.pvt.zip",
-            "bytes": 241803
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-1260x2736.pvt.zip",
-            "bytes": 251068
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-1290x2796.pvt.zip",
-            "bytes": 249842
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-1179x2556.pvt.zip",
-            "bytes": 261325
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-1170x2532.pvt.zip",
-            "bytes": 262258
-          }
-        },
         "poster": "wallpapers/electric/forked/clean/poster.jpg",
         "preview": "wallpapers/electric/forked/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-widgets-1320x2868.pvt.zip",
-            "bytes": 230389
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-widgets-1206x2622.pvt.zip",
-            "bytes": 241899
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-widgets-1260x2736.pvt.zip",
-            "bytes": 251164
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-widgets-1290x2796.pvt.zip",
-            "bytes": 249938
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-widgets-1179x2556.pvt.zip",
-            "bytes": 261421
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-forked-widgets-1170x2532.pvt.zip",
-            "bytes": 262205
-          }
-        },
         "poster": "wallpapers/electric/forked/widgets/poster.jpg",
         "preview": "wallpapers/electric/forked/widgets/preview.mp4"
       }
     },
     "filaments": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-1320x2868.pvt.zip",
-            "bytes": 178102
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-1206x2622.pvt.zip",
-            "bytes": 190376
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-1260x2736.pvt.zip",
-            "bytes": 178362
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-1290x2796.pvt.zip",
-            "bytes": 177733
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-1179x2556.pvt.zip",
-            "bytes": 196941
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-1170x2532.pvt.zip",
-            "bytes": 195689
-          }
-        },
         "poster": "wallpapers/electric/filaments/clean/poster.jpg",
         "preview": "wallpapers/electric/filaments/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-widgets-1320x2868.pvt.zip",
-            "bytes": 178198
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-widgets-1206x2622.pvt.zip",
-            "bytes": 190472
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-widgets-1260x2736.pvt.zip",
-            "bytes": 178458
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-widgets-1290x2796.pvt.zip",
-            "bytes": 177829
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-widgets-1179x2556.pvt.zip",
-            "bytes": 197037
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-filaments-widgets-1170x2532.pvt.zip",
-            "bytes": 195785
-          }
-        },
         "poster": "wallpapers/electric/filaments/widgets/poster.jpg",
         "preview": "wallpapers/electric/filaments/widgets/preview.mp4"
       }
     },
     "return-stroke": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-1320x2868.pvt.zip",
-            "bytes": 293259
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-1206x2622.pvt.zip",
-            "bytes": 305442
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-1260x2736.pvt.zip",
-            "bytes": 305748
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-1290x2796.pvt.zip",
-            "bytes": 308758
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-1179x2556.pvt.zip",
-            "bytes": 312023
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-1170x2532.pvt.zip",
-            "bytes": 316143
-          }
-        },
         "poster": "wallpapers/electric/return-stroke/clean/poster.jpg",
         "preview": "wallpapers/electric/return-stroke/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-widgets-1320x2868.pvt.zip",
-            "bytes": 293355
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-widgets-1206x2622.pvt.zip",
-            "bytes": 305538
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-widgets-1260x2736.pvt.zip",
-            "bytes": 305844
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-widgets-1290x2796.pvt.zip",
-            "bytes": 308854
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-widgets-1179x2556.pvt.zip",
-            "bytes": 312725
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-return-stroke-widgets-1170x2532.pvt.zip",
-            "bytes": 316239
-          }
-        },
         "poster": "wallpapers/electric/return-stroke/widgets/poster.jpg",
         "preview": "wallpapers/electric/return-stroke/widgets/preview.mp4"
       }
     },
     "storm": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-1320x2868.pvt.zip",
-            "bytes": 919199
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-1206x2622.pvt.zip",
-            "bytes": 904704
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-1260x2736.pvt.zip",
-            "bytes": 825720
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-1290x2796.pvt.zip",
-            "bytes": 882893
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-1179x2556.pvt.zip",
-            "bytes": 841082
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-1170x2532.pvt.zip",
-            "bytes": 814679
-          }
-        },
         "poster": "wallpapers/electric/storm/clean/poster.jpg",
         "preview": "wallpapers/electric/storm/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-widgets-1320x2868.pvt.zip",
-            "bytes": 908535
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-widgets-1206x2622.pvt.zip",
-            "bytes": 890780
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-widgets-1260x2736.pvt.zip",
-            "bytes": 823363
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-widgets-1290x2796.pvt.zip",
-            "bytes": 889798
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-widgets-1179x2556.pvt.zip",
-            "bytes": 835148
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-storm-widgets-1170x2532.pvt.zip",
-            "bytes": 806192
-          }
-        },
         "poster": "wallpapers/electric/storm/widgets/poster.jpg",
         "preview": "wallpapers/electric/storm/widgets/preview.mp4"
       }
     },
     "squall": {
       "clean": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-1320x2868.pvt.zip",
-            "bytes": 765909
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-1206x2622.pvt.zip",
-            "bytes": 733721
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-1260x2736.pvt.zip",
-            "bytes": 759154
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-1290x2796.pvt.zip",
-            "bytes": 765182
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-1179x2556.pvt.zip",
-            "bytes": 729624
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-1170x2532.pvt.zip",
-            "bytes": 717760
-          }
-        },
         "poster": "wallpapers/electric/squall/clean/poster.jpg",
         "preview": "wallpapers/electric/squall/clean/preview.mp4"
       },
       "widgets": {
-        "sizes": {
-          "1320x2868": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-widgets-1320x2868.pvt.zip",
-            "bytes": 769255
-          },
-          "1206x2622": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-widgets-1206x2622.pvt.zip",
-            "bytes": 729184
-          },
-          "1260x2736": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-widgets-1260x2736.pvt.zip",
-            "bytes": 762024
-          },
-          "1290x2796": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-widgets-1290x2796.pvt.zip",
-            "bytes": 764146
-          },
-          "1179x2556": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-widgets-1179x2556.pvt.zip",
-            "bytes": 725971
-          },
-          "1170x2532": {
-            "file": "https://github.com/nielsvanrijn/iOS-wallpapers/releases/download/wallpapers/electric-squall-widgets-1170x2532.pvt.zip",
-            "bytes": 722877
-          }
-        },
         "poster": "wallpapers/electric/squall/widgets/poster.jpg",
         "preview": "wallpapers/electric/squall/widgets/preview.mp4"
       }

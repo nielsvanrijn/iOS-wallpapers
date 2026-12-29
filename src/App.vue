@@ -19,10 +19,9 @@ const look = computed(() => effect.value.looks.find(l => l.id === lookId.value) 
 const model = computed(() => MODELS.find(m => m.id === modelId.value)!)
 const points = computed(() => ({ width: model.value.screen.width / 3, height: model.value.screen.height / 3 }))
 const wallpaper = computed(() => manifest.value[effect.value.id]?.[look.value.id]?.[arrangement.value])
-const download = computed(() => wallpaper.value?.sizes[sizeKey(model.value.screen)])
 const generations = [17, 16, 15] as const
 const steps = [
-  'Tap <b>Download</b>. Safari keeps it in Files, under Downloads.',
+  'Tap <b>Make Live Photo</b>. Your phone renders it, then Safari keeps it in Files, under Downloads.',
   'Open <b>Files → Downloads</b> and tap the zip. It unpacks into a Live Photo.',
   'Open the Live Photo, tap its <b>name at the top → Save to Photos</b>. It lands in Photos marked LIVE.',
 ]
@@ -30,10 +29,45 @@ const steps = [
 watch(effectId, () => lookId.value = effect.value.looks[0]!.id)
 
 const fileName = computed(() => `${effect.value.id}-${look.value.id}${arrangement.value === 'widgets' ? '-widgets' : ''}-${sizeKey(model.value.screen)}.pvt.zip`)
-const mb = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`
 /** After a download the steps that follow it come into view */
 const downloaded = ref(false)
-watch(download, () => downloaded.value = false)
+const making = ref<number | null>(null)
+const failure = ref('')
+watch([effectId, lookId, arrangement, modelId], () => {
+  downloaded.value = false
+  failure.value = ''
+})
+
+/** The effects and the maker load on demand, so the gallery opens fast */
+async function make() {
+  making.value = 0
+  failure.value = ''
+  try {
+    const [{ EFFECTS }, { makeLivePhoto }] = await Promise.all([import('./effects'), import('./lib/livephoto/make')])
+    const blob = await makeLivePhoto({
+      effect: EFFECTS.find(e => e.id === effect.value.id)!,
+      look: look.value,
+      arrangement: arrangement.value,
+      screen: model.value.screen,
+      name: fileName.value.replace('.pvt.zip', ''),
+      onProgress: p => making.value = p,
+    })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = fileName.value
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 60_000)
+    downloaded.value = true
+  }
+  catch (e) {
+    failure.value = e instanceof Error ? e.message : String(e)
+  }
+  finally {
+    making.value = null
+  }
+}
+
+const tunerLink = computed(() => `${import.meta.env.BASE_URL}tune.html#${encodeURIComponent(JSON.stringify({ effect: effect.value.id, from: look.value.id, seed: look.value.seed, sky: look.value.sky, ink: look.value.ink, tune: look.value.tune ?? {} }))}`)
 
 onMounted(async () => manifest.value = await loadManifest())
 </script>
@@ -55,7 +89,7 @@ onMounted(async () => manifest.value = await loadManifest())
         A lock screen that comes alive when you pick up your phone.
       </h1>
       <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-mute">
-        Original generative effects, rendered at your iPhone's exact resolution as a Live Photo. Download one, save it to Photos and set it as your wallpaper.
+        Original generative effects, rendered right on your phone at its exact resolution as a Live Photo. Make one, save it to Photos and set it as your wallpaper.
       </p>
     </section>
 
@@ -159,19 +193,12 @@ onMounted(async () => manifest.value = await loadManifest())
         </section>
 
         <section>
-          <a
-            v-if="download"
-            :href="asset(download.file)"
-            :download="fileName"
-            class="download"
-            @click="downloaded = true"
-          >
-            <span>Download for {{ model.name }}</span>
-            <span class="text-[13px] font-normal opacity-60">Live Photo · {{ mb(download.bytes) }}</span>
-          </a>
-          <div v-else class="download pointer-events-none opacity-40">
-            Not rendered yet
-          </div>
+          <button type="button" class="download w-full disabled:opacity-60" :disabled="making !== null" @click="make">
+            <span>{{ making === null ? `Make Live Photo for ${model.name}` : `Making… ${Math.round(making * 100)}%` }}</span>
+            <span class="text-[13px] font-normal opacity-60">Rendered on your device</span>
+          </button>
+          <p v-if="failure" class="mt-2 text-[13px] text-red-300">{{ failure }}</p>
+          <a :href="tunerLink" class="mt-3 inline-block text-[14px] text-mute underline hover:text-ink">Tune this one: seed, motion and colours →</a>
 
           <ol class="mt-4 grid gap-2 sm:grid-cols-3" :data-done="downloaded">
             <li v-for="(step, i) in steps" :key="i" class="step-card" :class="{ 'step-next': downloaded && i === 1 }">

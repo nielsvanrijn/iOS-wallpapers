@@ -1,13 +1,7 @@
+/** What the site shows of a look; the Live Photo itself is made in the visitor's browser */
 export interface Wallpaper {
   poster?: string
   preview?: string
-  sizes: Record<string, Download>
-}
-
-export interface Download {
-  /** A .pvt folder (HEIC, MOV, metadata.plist), zipped; Files on iPhone opens it as one Live Photo. Served from a GitHub release */
-  file: string
-  bytes: number
 }
 
 /** Effect, look, arrangement */
