@@ -46,20 +46,7 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
   const samples: Sample[] = []
   let avcC: Uint8Array | undefined
   let failed: unknown
-  const encoder = new VideoEncoder({
-    output(chunk, meta) {
-      const data = new Uint8Array(chunk.byteLength)
-      chunk.copyTo(data)
-      samples.push({ data, key: chunk.type === 'key', time: chunk.timestamp / 1e6 })
-      const d = meta?.decoderConfig?.description
-      if (d && !avcC) avcC = ArrayBuffer.isView(d) ? new Uint8Array(d.buffer, d.byteOffset, d.byteLength).slice() : new Uint8Array(d).slice()
-    },
-    error(e) {
-      failed = e
-    },
-  })
-  encoder.configure({ codec, width: vw, height: vh, bitrate: 6_000_000, framerate: FPS, avc: { format: 'avc' }, latencyMode: 'quality' })
-
+  let encoder: VideoEncoder | undefined
   const random = Math.random
   Math.random = seeded(look.seed)
   const w = width / scale
@@ -77,6 +64,20 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
         await pause()
       }
     }
+    // Safari takes back an encoder that sits idle, so it starts only once the frames are ready to come
+    encoder = new VideoEncoder({
+      output(chunk, meta) {
+        const data = new Uint8Array(chunk.byteLength)
+        chunk.copyTo(data)
+        samples.push({ data, key: chunk.type === 'key', time: chunk.timestamp / 1e6 })
+        const d = meta?.decoderConfig?.description
+        if (d && !avcC) avcC = ArrayBuffer.isView(d) ? new Uint8Array(d.buffer, d.byteOffset, d.byteLength).slice() : new Uint8Array(d).slice()
+      },
+      error(e) {
+        failed = e
+      },
+    })
+    encoder.configure({ codec, width: vw, height: vh, bitrate: 6_000_000, framerate: FPS, avc: { format: 'avc' }, latencyMode: 'quality' })
     scene.wake()
     for (let f = 0; f < FRAMES; f++) {
       if (f) for (let i = 0; i < WARP; i++) scene.step(1 / FPS)
@@ -84,8 +85,15 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
       if (f === STILL) still = await stillJpeg(canvas, id)
       sctx.drawImage(canvas, 0, 0, vw, vh)
       const frame = new VideoFrame(small, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) })
-      encoder.encode(frame, { keyFrame: f === 0 })
-      frame.close()
+      try {
+        encoder.encode(frame, { keyFrame: f === 0 })
+      }
+      catch (e) {
+        throw failed ?? e
+      }
+      finally {
+        frame.close()
+      }
       while (encoder.encodeQueueSize > 4) await pause()
       if (failed) throw failed
       onProgress?.(0.4 + 0.55 * (f + 1) / FRAMES)
@@ -98,7 +106,7 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
     Math.random = random
     scene.dispose()
     host.remove()
-    if (encoder.state !== 'closed') encoder.close()
+    if (encoder && encoder.state !== 'closed') encoder.close()
   }
   if (!avcC || !still) throw new Error('The encoder gave no H.264 configuration')
   // Chunks arrive in decode order, which is how the movie stores them
@@ -118,7 +126,7 @@ const pause = () => new Promise(r => setTimeout(r, 0))
 /** High profile as tools/livephoto writes it, falling back to Main and Baseline */
 async function pickCodec(width: number, height: number) {
   for (const codec of ['avc1.64002A', 'avc1.4D002A', 'avc1.42002A']) {
-    const { supported } = await VideoEncoder.isConfigSupported({ codec, width, height, bitrate: 6_000_000, framerate: FPS, avc: { format: 'avc' } })
+    const { supported } = await VideoEncoder.isConfigSupported({ codec, width, height, bitrate: 6_000_000, framerate: FPS, avc: { format: 'avc' }, latencyMode: 'quality' })
     if (supported) return codec
   }
   throw new Error('This browser cannot encode H.264 at this size')
