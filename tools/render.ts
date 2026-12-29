@@ -1,4 +1,4 @@
-// Renders the poster and preview of every effect look for the site, under public/wallpapers.
+// Renders the poster of every effect look for the site's cover flow, under public/wallpapers.
 // Visitors make their Live Photo in the browser; --live also builds bundles here, for testing.
 //   node tools/render.ts [--effect topography] [--look midnight] [--arrangement widgets] [--size 1206x2622] [--live]
 import { execFileSync } from 'node:child_process'
@@ -27,7 +27,7 @@ const TAIL = only.tail ? Number(only.tail) : undefined
 const WARP = Number(only.warp ?? 5)
 const LIVE = only.live || !!only.out
 const liveDir = join(root, '.build/live')
-/** The size the web page previews with */
+/** The screen size posters are rendered at */
 const PREVIEW = '1206x2622'
 
 
@@ -44,7 +44,7 @@ type Catalog = { id: string, duration: number, looks: string[] }[]
 const catalog: Catalog = await page.evaluate(() => (window as any).lls.catalog())
 
 const manifestPath = join(out, 'manifest.json')
-const manifest: Record<string, Record<string, Record<string, { poster?: string, preview?: string }>>> =
+const manifest: Record<string, Record<string, Record<string, { poster?: string }>>> =
   existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {}
 
 const sh = (cmd: string, args: string[], cwd?: string) => execFileSync(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim()
@@ -88,18 +88,7 @@ for (const effect of catalog) {
         if (key === PREVIEW && !only.out) {
           const still = Math.min(Math.round(STILL_AT * n), n - 1)
           sh('ffmpeg', ['-y', '-v', 'error', '-i', join(frames, `${String(still).padStart(5, '0')}.png`), '-vf', 'scale=604:-2', '-q:v', '3', join(dir, 'poster.jpg')])
-          // The site preview plays the same motion at its real speed, rendered small
-          const clip = mkdtempSync(join(tmpdir(), 'lls-'))
-          const pw = 604, ph = Math.round(pw * size.height / size.width / 2) * 2
-          const m: number = await page.evaluate(a => (window as any).lls.start(...a), [effect.id, look, arrangement, pw, ph, size.scale * pw / size.width, DURATION * WARP, { tail: TAIL && TAIL * WARP, warp: 1 }] as const)
-          for (let i = 0; i < m; i++) {
-            const data: string = await page.evaluate(() => (window as any).lls.frame())
-            writeFileSync(join(clip, `${String(i).padStart(5, '0')}.png`), Buffer.from(data.slice(data.indexOf(',') + 1), 'base64'))
-          }
-          sh('ffmpeg', ['-y', '-v', 'error', '-framerate', '60', '-i', join(clip, '%05d.png'), '-vf', 'format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', join(dir, 'preview.mp4')])
-          rmSync(clip, { recursive: true, force: true })
           entry.poster = `wallpapers/${path}/poster.jpg`
-          entry.preview = `wallpapers/${path}/preview.mp4`
         }
         rmSync(frames, { recursive: true, force: true })
         console.log(`${path} ${key}${made}  ${((Date.now() - started) / 1000).toFixed(1)} s`)

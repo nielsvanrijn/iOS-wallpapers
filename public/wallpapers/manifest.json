@@ -2,310 +2,250 @@
   "topography": {
     "classic": {
       "clean": {
-        "poster": "wallpapers/topography/classic/clean/poster.jpg",
-        "preview": "wallpapers/topography/classic/clean/preview.mp4"
+        "poster": "wallpapers/topography/classic/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/topography/classic/widgets/poster.jpg",
-        "preview": "wallpapers/topography/classic/widgets/preview.mp4"
+        "poster": "wallpapers/topography/classic/widgets/poster.jpg"
       }
     },
     "fine": {
       "clean": {
-        "poster": "wallpapers/topography/fine/clean/poster.jpg",
-        "preview": "wallpapers/topography/fine/clean/preview.mp4"
+        "poster": "wallpapers/topography/fine/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/topography/fine/widgets/poster.jpg",
-        "preview": "wallpapers/topography/fine/widgets/preview.mp4"
+        "poster": "wallpapers/topography/fine/widgets/poster.jpg"
       }
     },
     "broad": {
       "clean": {
-        "poster": "wallpapers/topography/broad/clean/poster.jpg",
-        "preview": "wallpapers/topography/broad/clean/preview.mp4"
+        "poster": "wallpapers/topography/broad/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/topography/broad/widgets/poster.jpg",
-        "preview": "wallpapers/topography/broad/widgets/preview.mp4"
+        "poster": "wallpapers/topography/broad/widgets/poster.jpg"
       }
     },
     "summit": {
       "clean": {
-        "poster": "wallpapers/topography/summit/clean/poster.jpg",
-        "preview": "wallpapers/topography/summit/clean/preview.mp4"
+        "poster": "wallpapers/topography/summit/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/topography/summit/widgets/poster.jpg",
-        "preview": "wallpapers/topography/summit/widgets/preview.mp4"
+        "poster": "wallpapers/topography/summit/widgets/poster.jpg"
       }
     },
     "surge": {
       "clean": {
-        "poster": "wallpapers/topography/surge/clean/poster.jpg",
-        "preview": "wallpapers/topography/surge/clean/preview.mp4"
+        "poster": "wallpapers/topography/surge/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/topography/surge/widgets/poster.jpg",
-        "preview": "wallpapers/topography/surge/widgets/preview.mp4"
+        "poster": "wallpapers/topography/surge/widgets/poster.jpg"
       }
     },
     "ripple": {
       "clean": {
-        "poster": "wallpapers/topography/ripple/clean/poster.jpg",
-        "preview": "wallpapers/topography/ripple/clean/preview.mp4"
+        "poster": "wallpapers/topography/ripple/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/topography/ripple/widgets/poster.jpg",
-        "preview": "wallpapers/topography/ripple/widgets/preview.mp4"
+        "poster": "wallpapers/topography/ripple/widgets/poster.jpg"
       }
     }
   },
   "bloom": {
     "blossom": {
       "clean": {
-        "poster": "wallpapers/bloom/blossom/clean/poster.jpg",
-        "preview": "wallpapers/bloom/blossom/clean/preview.mp4"
+        "poster": "wallpapers/bloom/blossom/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/bloom/blossom/widgets/poster.jpg",
-        "preview": "wallpapers/bloom/blossom/widgets/preview.mp4"
+        "poster": "wallpapers/bloom/blossom/widgets/poster.jpg"
       }
     },
     "rose": {
       "clean": {
-        "poster": "wallpapers/bloom/rose/clean/poster.jpg",
-        "preview": "wallpapers/bloom/rose/clean/preview.mp4"
+        "poster": "wallpapers/bloom/rose/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/bloom/rose/widgets/poster.jpg",
-        "preview": "wallpapers/bloom/rose/widgets/preview.mp4"
+        "poster": "wallpapers/bloom/rose/widgets/poster.jpg"
       }
     },
     "blossom-corners": {
       "clean": {
-        "poster": "wallpapers/bloom/blossom-corners/clean/poster.jpg",
-        "preview": "wallpapers/bloom/blossom-corners/clean/preview.mp4"
+        "poster": "wallpapers/bloom/blossom-corners/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/bloom/blossom-corners/widgets/poster.jpg",
-        "preview": "wallpapers/bloom/blossom-corners/widgets/preview.mp4"
+        "poster": "wallpapers/bloom/blossom-corners/widgets/poster.jpg"
       }
     },
     "rose-corners": {
       "clean": {
-        "poster": "wallpapers/bloom/rose-corners/clean/poster.jpg",
-        "preview": "wallpapers/bloom/rose-corners/clean/preview.mp4"
+        "poster": "wallpapers/bloom/rose-corners/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/bloom/rose-corners/widgets/poster.jpg",
-        "preview": "wallpapers/bloom/rose-corners/widgets/preview.mp4"
+        "poster": "wallpapers/bloom/rose-corners/widgets/poster.jpg"
       }
     },
     "storm": {
       "clean": {
-        "poster": "wallpapers/bloom/storm/clean/poster.jpg",
-        "preview": "wallpapers/bloom/storm/clean/preview.mp4"
+        "poster": "wallpapers/bloom/storm/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/bloom/storm/widgets/poster.jpg",
-        "preview": "wallpapers/bloom/storm/widgets/preview.mp4"
+        "poster": "wallpapers/bloom/storm/widgets/poster.jpg"
       }
     },
     "grand": {
       "clean": {
-        "poster": "wallpapers/bloom/grand/clean/poster.jpg",
-        "preview": "wallpapers/bloom/grand/clean/preview.mp4"
+        "poster": "wallpapers/bloom/grand/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/bloom/grand/widgets/poster.jpg",
-        "preview": "wallpapers/bloom/grand/widgets/preview.mp4"
+        "poster": "wallpapers/bloom/grand/widgets/poster.jpg"
       }
     }
   },
   "ink": {
     "drops": {
       "clean": {
-        "poster": "wallpapers/ink/drops/clean/poster.jpg",
-        "preview": "wallpapers/ink/drops/clean/preview.mp4"
+        "poster": "wallpapers/ink/drops/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/ink/drops/widgets/poster.jpg",
-        "preview": "wallpapers/ink/drops/widgets/preview.mp4"
+        "poster": "wallpapers/ink/drops/widgets/poster.jpg"
       }
     },
     "bloom": {
       "clean": {
-        "poster": "wallpapers/ink/bloom/clean/poster.jpg",
-        "preview": "wallpapers/ink/bloom/clean/preview.mp4"
+        "poster": "wallpapers/ink/bloom/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/ink/bloom/widgets/poster.jpg",
-        "preview": "wallpapers/ink/bloom/widgets/preview.mp4"
+        "poster": "wallpapers/ink/bloom/widgets/poster.jpg"
       }
     },
     "scatter": {
       "clean": {
-        "poster": "wallpapers/ink/scatter/clean/poster.jpg",
-        "preview": "wallpapers/ink/scatter/clean/preview.mp4"
+        "poster": "wallpapers/ink/scatter/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/ink/scatter/widgets/poster.jpg",
-        "preview": "wallpapers/ink/scatter/widgets/preview.mp4"
+        "poster": "wallpapers/ink/scatter/widgets/poster.jpg"
       }
     },
     "swirl": {
       "clean": {
-        "poster": "wallpapers/ink/swirl/clean/poster.jpg",
-        "preview": "wallpapers/ink/swirl/clean/preview.mp4"
+        "poster": "wallpapers/ink/swirl/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/ink/swirl/widgets/poster.jpg",
-        "preview": "wallpapers/ink/swirl/widgets/preview.mp4"
+        "poster": "wallpapers/ink/swirl/widgets/poster.jpg"
       }
     },
     "sink": {
       "clean": {
-        "poster": "wallpapers/ink/sink/clean/poster.jpg",
-        "preview": "wallpapers/ink/sink/clean/preview.mp4"
+        "poster": "wallpapers/ink/sink/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/ink/sink/widgets/poster.jpg",
-        "preview": "wallpapers/ink/sink/widgets/preview.mp4"
+        "poster": "wallpapers/ink/sink/widgets/poster.jpg"
       }
     },
     "rise": {
       "clean": {
-        "poster": "wallpapers/ink/rise/clean/poster.jpg",
-        "preview": "wallpapers/ink/rise/clean/preview.mp4"
+        "poster": "wallpapers/ink/rise/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/ink/rise/widgets/poster.jpg",
-        "preview": "wallpapers/ink/rise/widgets/preview.mp4"
+        "poster": "wallpapers/ink/rise/widgets/poster.jpg"
       }
     }
   },
   "smoke": {
     "threads": {
       "clean": {
-        "poster": "wallpapers/smoke/threads/clean/poster.jpg",
-        "preview": "wallpapers/smoke/threads/clean/preview.mp4"
+        "poster": "wallpapers/smoke/threads/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/smoke/threads/widgets/poster.jpg",
-        "preview": "wallpapers/smoke/threads/widgets/preview.mp4"
+        "poster": "wallpapers/smoke/threads/widgets/poster.jpg"
       }
     },
     "incense": {
       "clean": {
-        "poster": "wallpapers/smoke/incense/clean/poster.jpg",
-        "preview": "wallpapers/smoke/incense/clean/preview.mp4"
+        "poster": "wallpapers/smoke/incense/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/smoke/incense/widgets/poster.jpg",
-        "preview": "wallpapers/smoke/incense/widgets/preview.mp4"
+        "poster": "wallpapers/smoke/incense/widgets/poster.jpg"
       }
     },
     "blaze": {
       "clean": {
-        "poster": "wallpapers/smoke/blaze/clean/poster.jpg",
-        "preview": "wallpapers/smoke/blaze/clean/preview.mp4"
+        "poster": "wallpapers/smoke/blaze/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/smoke/blaze/widgets/poster.jpg",
-        "preview": "wallpapers/smoke/blaze/widgets/preview.mp4"
+        "poster": "wallpapers/smoke/blaze/widgets/poster.jpg"
       }
     },
     "drift": {
       "clean": {
-        "poster": "wallpapers/smoke/drift/clean/poster.jpg",
-        "preview": "wallpapers/smoke/drift/clean/preview.mp4"
+        "poster": "wallpapers/smoke/drift/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/smoke/drift/widgets/poster.jpg",
-        "preview": "wallpapers/smoke/drift/widgets/preview.mp4"
+        "poster": "wallpapers/smoke/drift/widgets/poster.jpg"
       }
     },
     "twin": {
       "clean": {
-        "poster": "wallpapers/smoke/twin/clean/poster.jpg",
-        "preview": "wallpapers/smoke/twin/clean/preview.mp4"
+        "poster": "wallpapers/smoke/twin/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/smoke/twin/widgets/poster.jpg",
-        "preview": "wallpapers/smoke/twin/widgets/preview.mp4"
+        "poster": "wallpapers/smoke/twin/widgets/poster.jpg"
       }
     },
     "fog": {
       "clean": {
-        "poster": "wallpapers/smoke/fog/clean/poster.jpg",
-        "preview": "wallpapers/smoke/fog/clean/preview.mp4"
+        "poster": "wallpapers/smoke/fog/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/smoke/fog/widgets/poster.jpg",
-        "preview": "wallpapers/smoke/fog/widgets/preview.mp4"
+        "poster": "wallpapers/smoke/fog/widgets/poster.jpg"
       }
     }
   },
   "electric": {
     "arcs": {
       "clean": {
-        "poster": "wallpapers/electric/arcs/clean/poster.jpg",
-        "preview": "wallpapers/electric/arcs/clean/preview.mp4"
+        "poster": "wallpapers/electric/arcs/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/electric/arcs/widgets/poster.jpg",
-        "preview": "wallpapers/electric/arcs/widgets/preview.mp4"
+        "poster": "wallpapers/electric/arcs/widgets/poster.jpg"
       }
     },
     "forked": {
       "clean": {
-        "poster": "wallpapers/electric/forked/clean/poster.jpg",
-        "preview": "wallpapers/electric/forked/clean/preview.mp4"
+        "poster": "wallpapers/electric/forked/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/electric/forked/widgets/poster.jpg",
-        "preview": "wallpapers/electric/forked/widgets/preview.mp4"
+        "poster": "wallpapers/electric/forked/widgets/poster.jpg"
       }
     },
     "filaments": {
       "clean": {
-        "poster": "wallpapers/electric/filaments/clean/poster.jpg",
-        "preview": "wallpapers/electric/filaments/clean/preview.mp4"
+        "poster": "wallpapers/electric/filaments/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/electric/filaments/widgets/poster.jpg",
-        "preview": "wallpapers/electric/filaments/widgets/preview.mp4"
+        "poster": "wallpapers/electric/filaments/widgets/poster.jpg"
       }
     },
     "return-stroke": {
       "clean": {
-        "poster": "wallpapers/electric/return-stroke/clean/poster.jpg",
-        "preview": "wallpapers/electric/return-stroke/clean/preview.mp4"
+        "poster": "wallpapers/electric/return-stroke/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/electric/return-stroke/widgets/poster.jpg",
-        "preview": "wallpapers/electric/return-stroke/widgets/preview.mp4"
+        "poster": "wallpapers/electric/return-stroke/widgets/poster.jpg"
       }
     },
     "storm": {
       "clean": {
-        "poster": "wallpapers/electric/storm/clean/poster.jpg",
-        "preview": "wallpapers/electric/storm/clean/preview.mp4"
+        "poster": "wallpapers/electric/storm/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/electric/storm/widgets/poster.jpg",
-        "preview": "wallpapers/electric/storm/widgets/preview.mp4"
+        "poster": "wallpapers/electric/storm/widgets/poster.jpg"
       }
     },
     "squall": {
       "clean": {
-        "poster": "wallpapers/electric/squall/clean/poster.jpg",
-        "preview": "wallpapers/electric/squall/clean/preview.mp4"
+        "poster": "wallpapers/electric/squall/clean/poster.jpg"
       },
       "widgets": {
-        "poster": "wallpapers/electric/squall/widgets/poster.jpg",
-        "preview": "wallpapers/electric/squall/widgets/preview.mp4"
+        "poster": "wallpapers/electric/squall/widgets/poster.jpg"
       }
     }
   }

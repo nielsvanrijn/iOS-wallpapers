@@ -1,7 +1,6 @@
 /** What the site shows of a look; the Live Photo itself is made in the visitor's browser */
 export interface Wallpaper {
   poster?: string
-  preview?: string
 }
 
 /** Effect, look, arrangement */

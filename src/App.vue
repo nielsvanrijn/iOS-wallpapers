@@ -1,254 +1,427 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import PhoneFrame from './components/PhoneFrame.vue'
-import { CATALOG } from './effects/catalog'
-import { ARRANGEMENTS, type Arrangement } from './lib/layout'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import GridBackground from './components/GridBackground.vue'
+import LockOverlay from './components/LockOverlay.vue'
+import { EFFECTS } from './effects'
+import { luma, toRgb, type Look, type Scene } from './effects/types'
+import { calmAreas, clockLayout, type Arrangement } from './lib/layout'
+import { makeLivePhoto } from './lib/livephoto/make'
 import { guessModel, MODELS, sizeKey } from './lib/models'
+import { seeded } from './lib/random'
 import { asset, loadManifest, type Manifest } from './manifest'
+import { PARAMS } from './tune/params'
+
+/** An iPhone 16 Pro screen in points; previewed at 2x to stay smooth */
+const W = 402
+const H = 874
+const DPR = 2
+const FPS = 60
+/** The Live Photo runs 5x for 0.8 s and rests on its still at 0.5 s: 150 steps of simulated time */
+const STILL_STEPS = 150
 
 const manifest = ref<Manifest>({})
 const detected = guessModel()
 
-const effectId = ref(CATALOG[0]!.id)
-const lookId = ref(CATALOG[0]!.looks[0]!.id)
-const modelId = ref((detected ?? MODELS[1]!).id)
+const effectId = ref(EFFECTS[0]!.id)
+const effect = computed(() => EFFECTS.find(e => e.id === effectId.value)!)
+const lookIndex = ref(0)
+const base = computed(() => effect.value.looks[lookIndex.value] ?? effect.value.looks[0]!)
+const seed = ref(base.value.seed)
+const tune = reactive<Record<string, number>>({})
+const skyTop = ref(base.value.sky[0])
+const skyBottom = ref(base.value.sky[1])
+const ink = ref(base.value.ink)
 const arrangement = ref<Arrangement>('clean')
+const speed = ref<1 | 5>(1)
+const keepRunning = ref(false)
+const status = ref('')
+const COLOURS = [{ label: 'Sky top', model: skyTop }, { label: 'Sky bottom', model: skyBottom }, { label: 'Effect', model: ink }]
 
-const effect = computed(() => CATALOG.find(e => e.id === effectId.value)!)
-const look = computed(() => effect.value.looks.find(l => l.id === lookId.value) ?? effect.value.looks[0]!)
+const poster = (lookId: string) => asset(manifest.value[effectId.value]?.[lookId]?.clean?.poster)
+
+const canvas = ref<HTMLCanvasElement | null>(null)
+const host = ref<HTMLElement | null>(null)
+let scene: Scene | undefined
+let raf = 0
+let ignoreWatch = false
+
+function loadLook(look: Look) {
+  ignoreWatch = true
+  seed.value = look.seed
+  skyTop.value = look.sky[0]
+  skyBottom.value = look.sky[1]
+  ink.value = look.ink
+  for (const k of Object.keys(tune)) delete tune[k]
+  Object.assign(tune, effect.value.defaults, look.tune)
+  nextTick(() => {
+    ignoreWatch = false
+    restart()
+  })
+}
+
+const current = (): Look => ({ ...base.value, seed: seed.value, tune: { ...tune }, sky: [skyTop.value, skyBottom.value], ink: ink.value, swatch: ink.value })
+
+async function restart() {
+  cancelAnimationFrame(raf)
+  scene?.dispose()
+  scene = undefined
+  const cv = canvas.value
+  if (!cv || !host.value) return
+  status.value = 'Warming up…'
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+  const look = current()
+  Math.random = seeded(look.seed)
+  cv.width = W * DPR
+  cv.height = H * DPR
+  const s = effect.value.create({ canvas: cv, width: W, height: H, dpr: DPR, look, clock: clockLayout(W, H).box, calm: calmAreas(W, H, arrangement.value), arrangement: arrangement.value, host: host.value })
+  scene = s
+  for (let i = 0; i < effect.value.warmup * FPS; i++) {
+    s.step(1 / FPS)
+    s.draw()
+  }
+  s.wake()
+  status.value = ''
+  let steps = 0
+  const start = performance.now()
+  const frame = (now: number) => {
+    if (scene !== s) return
+    // Fixed steps against the wall clock, so 120 Hz screens play at the same speed
+    const due = Math.floor((now - start) / 1000 * FPS) * speed.value
+    const goal = keepRunning.value ? due : Math.min(due, STILL_STEPS)
+    if (goal > steps) {
+      while (steps < goal) {
+        s.step(1 / FPS)
+        steps++
+      }
+      s.draw()
+    }
+    if (keepRunning.value || steps < STILL_STEPS) raf = requestAnimationFrame(frame)
+    else status.value = 'Tap the phone to wake it again'
+  }
+  raf = requestAnimationFrame(frame)
+}
+
+let timer: ReturnType<typeof setTimeout> | undefined
+function later() {
+  if (ignoreWatch) return
+  clearTimeout(timer)
+  timer = setTimeout(restart, 250)
+}
+
+function pickEffect(id: string) {
+  if (id === effectId.value) return
+  ignoreWatch = true
+  effectId.value = id
+  lookIndex.value = 0
+  loadLook(base.value)
+}
+function pickLook(i: number) {
+  lookIndex.value = i
+  loadLook(base.value)
+}
+watch([seed, arrangement, speed, skyTop, skyBottom, ink, () => ({ ...tune })], later)
+watch(keepRunning, v => v && restart())
+
+/** Math.random is the scene's seeded one, so the dice for the controls come from crypto */
+const dice = () => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32
+
+function randomSeed() {
+  seed.value = Math.floor(dice() * 1000)
+}
+
+/** A new seed and every slider somewhere round its default, so most rolls still look like the effect */
+function randomize() {
+  randomSeed()
+  for (const p of PARAMS[effectId.value]!) {
+    if (p.options) {
+      tune[p.key] = Math.floor(dice() * p.options.length)
+      continue
+    }
+    const from = effect.value.defaults[p.key] ?? (p.min + p.max) / 2
+    const v = from + (dice() - 0.5) * (p.max - p.min) * 0.6
+    tune[p.key] = Number(Math.min(p.max, Math.max(p.min, Math.round(v / p.step) * p.step)).toFixed(4))
+  }
+}
+
+const hsl = (h: number, s: number, l: number) => {
+  const k = (n: number) => (n + h / 30) % 12
+  const a = s * Math.min(l, 1 - l)
+  const c = (n: number) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, '0')
+  return `#${c(0)}${c(8)}${c(4)}`
+}
+
+/** A sky in one hue and an ink in another, keeping the sky as light or dark as it is now */
+function randomColours() {
+  const dark = luma(toRgb(skyTop.value)) < 0.5
+  const hue = dice() * 360
+  const inkHue = (hue + 60 + dice() * 240) % 360
+  const tint = 0.15 + dice() * 0.35
+  skyTop.value = hsl(hue, tint, dark ? 0.05 : 0.95)
+  skyBottom.value = hsl(hue, tint, dark ? 0.11 : 0.87)
+  ink.value = hsl(inkHue, 0.55 + dice() * 0.4, dark ? 0.65 + dice() * 0.2 : 0.18 + dice() * 0.15)
+}
+
+const settings = computed(() => JSON.stringify({ effect: effectId.value, from: base.value.id, seed: seed.value, sky: [skyTop.value, skyBottom.value], ink: ink.value, tune: Object.fromEntries(PARAMS[effectId.value]!.map(p => [p.key, tune[p.key]])) }))
+watch(settings, v => history.replaceState(null, '', `#${encodeURIComponent(v)}`))
+
+const modelId = ref((detected ?? MODELS.find(m => m.id === 'iphone-16-pro')!).id)
 const model = computed(() => MODELS.find(m => m.id === modelId.value)!)
-const points = computed(() => ({ width: model.value.screen.width / 3, height: model.value.screen.height / 3 }))
-const wallpaper = computed(() => manifest.value[effect.value.id]?.[look.value.id]?.[arrangement.value])
-const generations = [17, 16, 15] as const
+const making = ref<number | null>(null)
+const made = ref<{ url: string, name: string } | null>(null)
+const failure = ref('')
 const steps = [
   'Tap <b>Make Live Photo</b>. Your phone renders it, then Safari keeps it in Files, under Downloads.',
   'Open <b>Files → Downloads</b> and tap the zip. It unpacks into a Live Photo.',
   'Open the Live Photo, tap its <b>name at the top → Save to Photos</b>. It lands in Photos marked LIVE.',
 ]
 
-watch(effectId, () => lookId.value = effect.value.looks[0]!.id)
-
-const fileName = computed(() => `${effect.value.id}-${look.value.id}${arrangement.value === 'widgets' ? '-widgets' : ''}-${sizeKey(model.value.screen)}.pvt.zip`)
-/** After a download the steps that follow it come into view */
-const downloaded = ref(false)
-const making = ref<number | null>(null)
-const failure = ref('')
-watch([effectId, lookId, arrangement, modelId], () => {
-  downloaded.value = false
-  failure.value = ''
-})
-
-/** The effects and the maker load on demand, so the gallery opens fast */
 async function make() {
-  making.value = 0
+  const name = `${effectId.value}-${base.value.id}-${seed.value}${arrangement.value === 'widgets' ? '-widgets' : ''}-${sizeKey(model.value.screen)}`
+  cancelAnimationFrame(raf)
   failure.value = ''
+  if (made.value) URL.revokeObjectURL(made.value.url)
+  made.value = null
+  making.value = 0
   try {
-    const [{ EFFECTS }, { makeLivePhoto }] = await Promise.all([import('./effects'), import('./lib/livephoto/make')])
-    const blob = await makeLivePhoto({
-      effect: EFFECTS.find(e => e.id === effect.value.id)!,
-      look: look.value,
-      arrangement: arrangement.value,
-      screen: model.value.screen,
-      name: fileName.value.replace('.pvt.zip', ''),
-      onProgress: p => making.value = p,
-    })
+    const blob = await makeLivePhoto({ effect: effect.value, look: current(), arrangement: arrangement.value, screen: model.value.screen, name, onProgress: p => making.value = p })
+    made.value = { url: URL.createObjectURL(blob), name: `${name}.pvt.zip` }
     const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = fileName.value
+    a.href = made.value.url
+    a.download = made.value.name
     a.click()
-    setTimeout(() => URL.revokeObjectURL(a.href), 60_000)
-    downloaded.value = true
   }
   catch (e) {
     failure.value = e instanceof Error ? e.message : String(e)
   }
   finally {
     making.value = null
+    restart()
   }
 }
 
-const tunerLink = computed(() => `${import.meta.env.BASE_URL}tune.html#${encodeURIComponent(JSON.stringify({ effect: effect.value.id, from: look.value.id, seed: look.value.seed, sky: look.value.sky, ink: look.value.ink, tune: look.value.tune ?? {} }))}`)
+const copied = ref(false)
+async function share() {
+  await navigator.clipboard.writeText(location.href)
+  copied.value = true
+  setTimeout(() => copied.value = false, 1500)
+}
 
-onMounted(async () => manifest.value = await loadManifest())
+onMounted(async () => {
+  loadManifest().then(m => manifest.value = m)
+  // Shared links, and links from the old tuner page, carry the settings in the hash
+  try {
+    const saved = JSON.parse(decodeURIComponent(location.hash.slice(1)))
+    const e = EFFECTS.find(x => x.id === saved.effect)
+    if (e) {
+      ignoreWatch = true
+      effectId.value = e.id
+      lookIndex.value = Math.max(0, e.looks.findIndex(l => l.id === saved.from))
+      await nextTick()
+      loadLook({ ...base.value, seed: saved.seed ?? base.value.seed, tune: saved.tune, sky: saved.sky ?? base.value.sky, ink: saved.ink ?? base.value.ink })
+      return
+    }
+  }
+  catch {}
+  loadLook(base.value)
+})
+onBeforeUnmount(() => {
+  cancelAnimationFrame(raf)
+  scene?.dispose()
+})
+
+const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step >= 1 ? String(Math.round(v)) : v.toFixed(Math.min(3, Math.ceil(-Math.log10(step))))
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-8 sm:pt-12">
-    <header class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="relative grid size-7 place-items-center rounded-full bg-gradient-to-br from-glow to-[#8f7cff] shadow-[0_0_24px_-4px_var(--color-glow)]">
-          <span class="size-2.5 rounded-full bg-[#07070a]" />
-        </span>
-        <span class="text-[15px] font-semibold tracking-tight">Live Lock Screens</span>
-      </div>
-      <span class="hidden text-sm text-mute sm:block">iOS 17 and later</span>
-    </header>
-
-    <section class="mt-10 max-w-2xl sm:mt-12">
-      <h1 class="font-display text-[40px] leading-[1.05] tracking-tight sm:text-[52px]">
-        A lock screen that comes alive when you pick up your phone.
-      </h1>
-      <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-mute">
-        Original generative effects, rendered right on your phone at its exact resolution as a Live Photo. Make one, save it to Photos and set it as your wallpaper.
-      </p>
-    </section>
-
-    <main class="mt-10 grid gap-12 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-16">
-      <div class="lg:sticky lg:top-10 lg:self-start">
-        <div class="mx-auto w-[min(78vw,340px)]">
-          <PhoneFrame
-            :width="points.width"
-            :height="points.height"
-            :sky="look.sky"
-            :widgets="arrangement === 'widgets'"
-            :poster="asset(wallpaper?.poster)"
-            :video="asset(wallpaper?.preview)"
-          />
-          <p class="mt-5 text-center text-[13px] text-mute">
-            Tap the phone to wake it again
-          </p>
+  <div ref="host" class="hidden" />
+  <GridBackground class="pb-2" :size="56" :speed="4">
+    <div class="mx-auto max-w-6xl px-5 pt-8 sm:px-8 sm:pt-10">
+      <header class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="relative grid size-7 place-items-center rounded-full bg-gradient-to-br from-glow to-[#8f7cff] shadow-[0_0_24px_-4px_var(--color-glow)]">
+            <span class="size-2.5 rounded-full bg-[#07070a]" />
+          </span>
+          <span class="text-[15px] font-semibold tracking-tight">Live Lock Screens</span>
         </div>
+        <span class="hidden text-sm text-mute sm:block">iOS 17 and later</span>
+      </header>
+
+      <section class="mx-auto mt-8 max-w-2xl text-center">
+        <h1 class="font-display text-[30px] leading-[1.05] tracking-tight sm:text-[40px]">
+          A lock screen that comes alive when you pick up your phone.
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-mute">
+          Pick an effect, make it yours, and your phone renders it as a Live Photo at its exact resolution.
+        </p>
+      </section>
+
+      <nav class="mt-6 flex flex-wrap justify-center gap-2" aria-label="Effects">
+        <button v-for="e in EFFECTS" :key="e.id" type="button" class="pill" :data-on="e.id === effectId" @click="pickEffect(e.id)">
+          {{ e.name }}
+        </button>
+      </nav>
+      <p class="mx-auto mt-3 max-w-xl text-center text-[13px] leading-snug text-mute">{{ effect.tagline }}</p>
+    </div>
+
+  </GridBackground>
+
+  <main class="mx-auto grid max-w-6xl gap-10 px-5 pb-24 pt-6 sm:px-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-14">
+    <div class="lg:sticky lg:top-8 lg:self-start">
+      <button
+        type="button"
+        class="relative mx-auto block w-[min(72vw,320px)] cursor-pointer overflow-hidden rounded-[12.8%/5.9%] shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_30px_90px_-20px_rgb(0_0_0/0.9)] [container-type:inline-size]"
+        :style="{ aspectRatio: `${W} / ${H}`, background: `linear-gradient(${skyTop}, ${skyBottom})` }"
+        aria-label="Wake the phone"
+        @click="restart"
+      >
+        <canvas ref="canvas" class="absolute inset-0 h-full w-full" />
+        <LockOverlay :width="W" :height="H" :widgets="arrangement === 'widgets'" />
+      </button>
+      <p class="mt-3 h-5 text-center text-[13px] text-mute">{{ status }}</p>
+      <div class="mt-3 flex justify-center gap-2 text-[13px]">
+        <button v-for="v in ([1, 5] as const)" :key="v" type="button" class="pill !px-3 !py-1.5" :data-on="speed === v" @click="speed = v">
+          {{ v === 1 ? 'Real speed' : '5×, as on the phone' }}
+        </button>
       </div>
+      <label class="mt-3 flex items-center justify-center gap-2 text-[13px] text-mute">
+        <input v-model="keepRunning" type="checkbox" class="size-4">
+        Keep running after the still
+      </label>
+    </div>
 
-      <div class="flex flex-col gap-10">
-        <section>
-          <h2 class="step"><span>1</span> Effect</h2>
-          <div class="mt-4 grid grid-cols-2 gap-3">
-            <button
-              v-for="e in CATALOG"
-              :key="e.id"
-              type="button"
-              class="card group text-left"
-              :data-on="e.id === effectId"
-              @click="effectId = e.id"
-            >
-              <span class="relative block aspect-[4/5] overflow-hidden rounded-[14px]" :style="{ background: `linear-gradient(${e.looks[0]!.sky[0]}, ${e.looks[0]!.sky[1]})` }">
-                <img
-                  v-if="manifest[e.id]?.[e.looks[0]!.id]?.clean?.poster"
-                  :src="asset(manifest[e.id]?.[e.looks[0]!.id]?.clean?.poster)"
-                  alt=""
-                  class="absolute inset-0 h-full w-full object-cover object-[50%_45%] transition-transform duration-700 group-hover:scale-[1.04]"
-                >
-              </span>
-              <span class="mt-3 block px-1 text-[15px] font-semibold">{{ e.name }}</span>
-              <span class="mt-1 block px-1 pb-1 text-[13px] leading-snug text-mute">{{ e.tagline }}</span>
-            </button>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="step"><span>2</span> Motion</h2>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button
-              v-for="l in effect.looks"
-              :key="l.id"
-              type="button"
-              class="pill"
-              :data-on="l.id === look.id"
-              @click="lookId = l.id"
-            >
-              <span class="size-4 rounded-full ring-1 ring-white/15" :style="{ background: `linear-gradient(135deg, ${l.sky[1]} 0 50%, ${l.swatch} 50%)` }" />
-              {{ l.name }}
-            </button>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="step"><span>3</span> Lock screen</h2>
-          <div class="mt-4 grid grid-cols-2 gap-2">
-            <button
-              v-for="a in ARRANGEMENTS"
-              :key="a.id"
-              type="button"
-              class="model border border-line"
-              :data-on="a.id === arrangement"
-              @click="arrangement = a.id"
-            >
-              <span class="text-[13.5px] font-medium">{{ a.name }}</span>
-              <span class="text-[11px] text-mute">{{ a.hint }}</span>
-            </button>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="step"><span>4</span> iPhone</h2>
-          <div class="mt-4 rounded-2xl border border-line bg-white/[0.025] p-1.5">
-            <div v-for="g in generations" :key="g" class="grid grid-cols-2 gap-1 sm:grid-cols-3">
+    <div class="flex min-w-0 flex-col gap-8">
+      <section class="panel">
+        <div class="flex items-center justify-between">
+          <h2 class="step">Motion</h2>
+          <button type="button" class="pill !px-3.5 !py-1.5 text-[13px]" @click="randomize">Randomize</button>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1" role="radiogroup" :aria-label="`${effect.name} variants`">
+          <button
+            v-for="(l, i) in effect.looks" :key="l.id" type="button" role="radio" :aria-checked="i === lookIndex"
+            class="look" :data-on="i === lookIndex" @click="pickLook(i)"
+          >
+            <img v-if="poster(l.id)" :src="poster(l.id)" alt="" class="h-16 w-[30px] rounded-[5px] object-cover">
+            <span v-else class="h-16 w-[30px] rounded-[5px]" :style="{ background: `linear-gradient(${l.sky[0]}, ${l.sky[1]})` }" />
+            <span>{{ l.name }}</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)_2.75rem] sm:grid-cols-[8.5rem_minmax(0,1fr)_3.5rem] items-center gap-x-3 gap-y-3.5 text-[14px]">
+          <span class="text-mute">Seed</span>
+          <input v-model.number="seed" type="number" min="0" class="w-full min-w-0 rounded-lg bg-white/[0.06] px-3 py-1.5">
+          <button type="button" class="text-right text-[13px] text-mute underline hover:text-ink" @click="randomSeed">New</button>
+          <template v-for="p in PARAMS[effectId]" :key="p.key">
+            <span class="text-mute">{{ p.label }}</span>
+            <div v-if="p.options" class="col-span-2 flex flex-wrap gap-1.5">
               <button
-                v-for="m in MODELS.filter(m => m.generation === g)"
-                :key="m.id"
-                type="button"
-                class="model"
-                :data-on="m.id === modelId"
-                @click="modelId = m.id"
+                v-for="(o, i) in p.options" :key="o" type="button"
+                class="rounded-lg px-2.5 py-1 text-[13px]" :class="tune[p.key] === i ? 'bg-white text-black' : 'bg-white/[0.06] hover:bg-white/[0.12]'"
+                @click="tune[p.key] = i"
               >
-                <span class="text-[13.5px] font-medium">{{ m.name.replace('iPhone ', '') }}</span>
-                <span class="text-[11px] tabular-nums text-mute">{{ m.screen.width }} × {{ m.screen.height }}</span>
+                {{ o }}
               </button>
             </div>
-          </div>
-          <p v-if="detected" class="mt-2.5 text-[13px] text-mute">
-            Picked from your screen: {{ detected.name }} or a model with the same size.
-          </p>
-        </section>
+            <template v-else>
+              <input v-model.number="tune[p.key]" type="range" :min="p.min" :max="p.max" :step="p.step" class="w-full min-w-0 accent-white">
+              <span class="text-right tabular-nums text-mute">{{ fmt(tune[p.key], p.step) }}</span>
+            </template>
+          </template>
+        </div>
+        <button type="button" class="self-start text-[13px] text-mute underline hover:text-ink" @click="loadLook(base)">
+          Reset to “{{ base.name }}”
+        </button>
+      </section>
 
-        <section>
-          <button type="button" class="download w-full disabled:opacity-60" :disabled="making !== null" @click="make">
-            <span>{{ making === null ? `Make Live Photo for ${model.name}` : `Making… ${Math.round(making * 100)}%` }}</span>
-            <span class="text-[13px] font-normal opacity-60">Rendered on your device</span>
+      <section class="panel">
+        <div class="flex items-center justify-between">
+          <h2 class="step">Colours</h2>
+          <button type="button" class="pill !px-3.5 !py-1.5 text-[13px]" @click="randomColours">Random colours</button>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-[13px]">
+          <label v-for="c in COLOURS" :key="c.label" class="block">
+            <span class="text-mute">{{ c.label }}</span>
+            <input v-model="c.model.value" type="color" class="mt-1 block h-10 w-full cursor-pointer rounded-lg bg-white/[0.06] p-1">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="step">Lock screen</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            v-for="a in (['clean', 'widgets'] as const)" :key="a" type="button" class="option" :data-on="arrangement === a"
+            @click="arrangement = a"
+          >
+            <span class="text-[14px] font-medium">{{ a === 'clean' ? 'Clean' : 'With widgets' }}</span>
+            <span class="text-[12px] text-mute">{{ a === 'clean' ? 'Just the clock' : 'Room for widgets and the corner buttons' }}</span>
           </button>
-          <p v-if="failure" class="mt-2 text-[13px] text-red-300">{{ failure }}</p>
-          <a :href="tunerLink" class="mt-3 inline-block text-[14px] text-mute underline hover:text-ink">Tune this one: seed, motion and colours →</a>
+        </div>
+      </section>
 
-          <ol class="mt-4 grid gap-2 sm:grid-cols-3" :data-done="downloaded">
-            <li v-for="(step, i) in steps" :key="i" class="step-card" :class="{ 'step-next': downloaded && i === 1 }">
-              <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-mute">Step {{ i + 1 }}</span>
-              <span class="mt-1 block text-[14px] leading-snug" v-html="step" />
-            </li>
+      <section class="panel">
+        <h2 class="step">Your iPhone</h2>
+        <select v-model="modelId" class="rounded-xl bg-white/[0.06] px-3 py-2.5 text-[14px]">
+          <option v-for="m in MODELS" :key="m.id" :value="m.id">{{ m.name }} · {{ m.screen.width }} × {{ m.screen.height }}</option>
+        </select>
+        <p v-if="detected" class="text-[13px] text-mute">Picked from your screen: {{ detected.name }} or a model with the same size.</p>
+
+        <button type="button" class="download disabled:opacity-60" :disabled="making !== null" @click="make">
+          <span>{{ making === null ? `Make Live Photo for ${model.name}` : `Making… ${Math.round(making * 100)}%` }}</span>
+          <span class="text-[13px] font-normal opacity-60">On your device</span>
+        </button>
+        <p v-if="failure" class="text-[13px] text-red-300">{{ failure }}</p>
+        <div class="flex gap-4 text-[13px] text-mute">
+          <a v-if="made" :href="made.url" :download="made.name" class="underline hover:text-ink">Download again</a>
+          <button type="button" class="underline hover:text-ink" @click="share">{{ copied ? 'Link copied' : 'Copy a link to these settings' }}</button>
+        </div>
+
+        <ol class="grid gap-2 sm:grid-cols-3" :data-done="!!made">
+          <li v-for="(step, i) in steps" :key="i" class="step-card" :class="{ 'step-next': made && i === 1 }">
+            <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-mute">Step {{ i + 1 }}</span>
+            <span class="mt-1 block text-[14px] leading-snug" v-html="step" />
+          </li>
+        </ol>
+
+        <details class="group rounded-2xl border border-line bg-white/[0.025] px-5 py-4 open:pb-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium">
+            Then set it as your lock screen
+            <span class="text-mute transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ol class="mt-4 space-y-3 text-[14px] leading-relaxed text-mute">
+            <li><b class="text-ink">In Photos: Share → Use as Wallpaper</b>, or press and hold the lock screen → + → Photos.</li>
+            <li>Keep the <b class="text-ink">Live Photo</b> button in the editor on. The animation plays each time you wake your phone. It doesn't play in Low Power Mode.</li>
           </ol>
-
-          <details class="group mt-5 rounded-2xl border border-line bg-white/[0.025] px-5 py-4 open:pb-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-[15px] font-medium">
-              Then set it as your lock screen
-              <span class="text-mute transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <ol class="mt-4 space-y-3 text-[14px] leading-relaxed text-mute">
-              <li><b class="text-ink">In Photos: Share → Use as Wallpaper</b>, or press and hold the lock screen → + → Photos.</li>
-              <li>Keep the <b class="text-ink">Live Photo</b> button in the editor on. The animation plays each time you wake your phone. It doesn't play in Low Power Mode.</li>
-            </ol>
-          </details>
-        </section>
-      </div>
-    </main>
-  </div>
+        </details>
+      </section>
+    </div>
+  </main>
 </template>
 
 <style scoped>
 @reference "./style.css";
 
+.panel {
+  @apply flex flex-col gap-4 rounded-[22px] border border-line bg-white/[0.025] p-5;
+}
 .step {
-  @apply flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.14em] text-mute;
-}
-.step span {
-  @apply grid size-5 place-items-center rounded-full border border-line text-[11px] tracking-normal text-ink;
-}
-.card {
-  @apply rounded-[20px] border border-line bg-white/[0.025] p-1.5 transition duration-300 hover:bg-white/[0.05];
-}
-.card[data-on="true"] {
-  @apply border-white/25 bg-white/[0.06] shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_20px_60px_-30px_var(--color-glow)];
+  @apply text-[13px] font-medium uppercase tracking-[0.14em] text-mute;
 }
 .pill {
-  @apply flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-2 pl-2.5 pr-4 text-[14px] transition hover:bg-white/[0.07];
+  @apply flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-[14px] transition hover:bg-white/[0.07];
 }
 .pill[data-on="true"] {
   @apply border-white/30 bg-white/10;
 }
-.model {
-  @apply flex flex-col items-start gap-0.5 rounded-xl px-3 py-2.5 text-left transition hover:bg-white/[0.05];
+.look {
+  @apply flex shrink-0 flex-col items-center gap-1.5 rounded-xl border border-transparent p-1.5 text-[12px] text-mute transition hover:bg-white/[0.05];
 }
-.model[data-on="true"] {
-  @apply bg-white/[0.09] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)];
+.look[data-on="true"] {
+  @apply border-white/25 bg-white/[0.08] text-ink;
+}
+.option {
+  @apply flex flex-col items-start gap-0.5 rounded-xl border border-line px-3.5 py-3 text-left transition hover:bg-white/[0.05];
+}
+.option[data-on="true"] {
+  @apply border-white/25 bg-white/[0.08];
 }
 .step-card {
   @apply rounded-2xl border border-line bg-white/[0.025] px-4 py-3.5 transition duration-500;
