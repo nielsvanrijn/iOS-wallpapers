@@ -186,13 +186,13 @@ func writeMovie(frames: [URL], fps: Int32, stillAt: Double, bitrate: Int, maxSid
 
 func make(_ args: [String]) throws {
   guard let framesDir = arg("--frames", args), let template = arg("--template", args), let out = arg("--out", args) else {
-    throw Fail.usage("make --frames <dir> --template <mov> --out <name.pvt> [--still <png>] [--fps 60] [--still-at 0.5] [--still-format heic|png] [--bitrate 6000000] [--max-side 1920]")
+    throw Fail.usage("make --frames <dir> --template <mov> --out <name.pvt> [--still <png>] [--fps 60] [--still-at 0.5] [--still-format heic|png|jpeg] [--bitrate 6000000] [--max-side 1920]")
   }
   let fps = Int32(arg("--fps", args) ?? "60")!
   let stillAt = Double(arg("--still-at", args) ?? "0.5")!
   let bitrate = Int(arg("--bitrate", args) ?? "6000000")!
   let maxSide = Int(arg("--max-side", args) ?? "1920")!
-  let stillFormat: UTType = arg("--still-format", args) == "png" ? .png : .heic
+  let stillFormat: UTType = ["png": .png, "jpeg": .jpeg][arg("--still-format", args) ?? ""] ?? .heic
   let fm = FileManager.default
   let frames = try fm.contentsOfDirectory(atPath: framesDir).filter { $0.hasSuffix(".png") }.sorted()
     .map { URL(fileURLWithPath: framesDir).appendingPathComponent($0) }
@@ -210,7 +210,7 @@ func make(_ args: [String]) throws {
   try fm.createDirectory(at: bundle, withIntermediateDirectories: true)
   let id = UUID().uuidString
   // A PNG still keeps the .HEIC name, as in the wallpaper-app Live Photos that animate on the Lock Screen
-  try writeStill(try loadImage(stillURL), id: id, format: stillFormat, to: bundle.appendingPathComponent("\(base).HEIC"))
+  try writeStill(try loadImage(stillURL), id: id, format: stillFormat, to: bundle.appendingPathComponent("\(base).\(stillFormat == .jpeg ? "JPG" : "HEIC")"))
   try writeMovie(frames: frames, fps: fps, stillAt: stillAt, bitrate: bitrate, maxSide: maxSide, meta: meta, id: id, to: bundle.appendingPathComponent("\(base).MOV"))
   let plist = try PropertyListSerialization.data(fromPropertyList: ["PFVideoComplementMetadataVersionKey": "1"], format: .xml, options: 0)
   try plist.write(to: bundle.appendingPathComponent("metadata.plist"))

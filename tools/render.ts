@@ -75,7 +75,7 @@ for (const effect of catalog) {
         const name = `${effect.id}-${look}${arrangement === 'widgets' ? '-widgets' : ''}-${key}${only.duration ? `-${only.duration}s` : ''}`
         const bundle = join(frames, `${name}.pvt`)
         sh(tool, ['make', '--frames', frames, '--template', template, '--out', bundle, '--fps', '60', '--still-at', String(STILL_AT), ...(only.make?.split(' ') ?? [])])
-        sh(verify, [join(bundle, `${name}.HEIC`), join(bundle, `${name}.MOV`)])
+        sh(verify, [join(bundle, existsSync(join(bundle, `${name}.JPG`)) ? `${name}.JPG` : `${name}.HEIC`), join(bundle, `${name}.MOV`)])
         const zip = join(only.out ? dir : releaseDir, `${name}.pvt.zip`)
         mkdirSync(dirname(zip), { recursive: true })
         rmSync(zip, { force: true })

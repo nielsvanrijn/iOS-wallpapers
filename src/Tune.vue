@@ -2,8 +2,10 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import LockOverlay from './components/LockOverlay.vue'
 import { EFFECTS } from './effects'
-import type { Look, Scene } from './effects/types'
+import { luma, toRgb, type Look, type Scene } from './effects/types'
 import { calmAreas, clockLayout, type Arrangement } from './lib/layout'
+import { makeLivePhoto } from './lib/livephoto/make'
+import { guessModel, MODELS, sizeKey } from './lib/models'
 import { seeded } from './lib/random'
 import { PARAMS } from './tune/params'
 
@@ -21,6 +23,9 @@ const baseId = ref(effect.value.looks[0]!.id)
 const base = computed(() => effect.value.looks.find(l => l.id === baseId.value) ?? effect.value.looks[0]!)
 const seed = ref(base.value.seed)
 const tune = reactive<Record<string, number>>({})
+const skyTop = ref(base.value.sky[0])
+const skyBottom = ref(base.value.sky[1])
+const ink = ref(base.value.ink)
 const arrangement = ref<Arrangement>('clean')
 const speed = ref<1 | 5>(1)
 const keepRunning = ref(false)
@@ -36,6 +41,9 @@ let ignoreWatch = false
 function loadLook(look: Look) {
   ignoreWatch = true
   seed.value = look.seed
+  skyTop.value = look.sky[0]
+  skyBottom.value = look.sky[1]
+  ink.value = look.ink
   for (const k of Object.keys(tune)) delete tune[k]
   Object.assign(tune, effect.value.defaults, look.tune)
   nextTick(() => {
@@ -43,6 +51,8 @@ function loadLook(look: Look) {
     restart()
   })
 }
+
+const current = (): Look => ({ ...base.value, seed: seed.value, tune: { ...tune }, sky: [skyTop.value, skyBottom.value], ink: ink.value, swatch: ink.value })
 
 async function restart() {
   cancelAnimationFrame(raf)
@@ -52,7 +62,7 @@ async function restart() {
   if (!cv || !host.value) return
   status.value = 'Warming up…'
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
-  const look: Look = { ...base.value, seed: seed.value, tune: { ...tune } }
+  const look = current()
   Math.random = seeded(look.seed)
   cv.width = W * DPR
   cv.height = H * DPR
@@ -96,15 +106,83 @@ watch(effectId, () => {
   loadLook(base.value)
 })
 watch(baseId, () => loadLook(base.value))
-watch([seed, arrangement, speed, () => ({ ...tune })], later)
+watch([seed, arrangement, speed, skyTop, skyBottom, ink, () => ({ ...tune })], later)
 watch(keepRunning, v => v && restart())
 
+const COLOURS = [{ label: 'Sky top', model: skyTop }, { label: 'Sky bottom', model: skyBottom }, { label: 'Effect', model: ink }]
+
+/** Math.random is the scene's seeded one, so the dice for the controls come from crypto */
+const dice = () => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32
+
 function randomSeed() {
-  seed.value = crypto.getRandomValues(new Uint16Array(1))[0]! % 1000
+  seed.value = Math.floor(dice() * 1000)
 }
 
-const settings = computed(() => JSON.stringify({ effect: effectId.value, from: baseId.value, seed: seed.value, tune: Object.fromEntries(PARAMS[effectId.value]!.map(p => [p.key, tune[p.key]])) }))
+/** A new seed and every slider somewhere round its default, so most rolls still look like the effect */
+function randomize() {
+  randomSeed()
+  for (const p of PARAMS[effectId.value]!) {
+    if (p.options) {
+      tune[p.key] = Math.floor(dice() * p.options.length)
+      continue
+    }
+    const from = effect.value.defaults[p.key] ?? (p.min + p.max) / 2
+    const v = from + (dice() - 0.5) * (p.max - p.min) * 0.6
+    tune[p.key] = Number(Math.min(p.max, Math.max(p.min, Math.round(v / p.step) * p.step)).toFixed(4))
+  }
+}
+
+const hsl = (h: number, s: number, l: number) => {
+  const k = (n: number) => (n + h / 30) % 12
+  const a = s * Math.min(l, 1 - l)
+  const c = (n: number) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, '0')
+  return `#${c(0)}${c(8)}${c(4)}`
+}
+
+/** A sky in one hue and an ink in another, keeping the sky as light or dark as it is now */
+function randomColours() {
+  const dark = luma(toRgb(skyTop.value)) < 0.5
+  const hue = dice() * 360
+  const inkHue = (hue + 60 + dice() * 240) % 360
+  const tint = 0.15 + dice() * 0.35
+  skyTop.value = hsl(hue, tint, dark ? 0.05 : 0.95)
+  skyBottom.value = hsl(hue, tint, dark ? 0.11 : 0.87)
+  ink.value = hsl(inkHue, 0.55 + dice() * 0.4, dark ? 0.65 + dice() * 0.2 : 0.18 + dice() * 0.15)
+}
+
+const settings = computed(() => JSON.stringify({ effect: effectId.value, from: baseId.value, seed: seed.value, sky: [skyTop.value, skyBottom.value], ink: ink.value, tune: Object.fromEntries(PARAMS[effectId.value]!.map(p => [p.key, tune[p.key]])) }))
 watch(settings, v => history.replaceState(null, '', `#${encodeURIComponent(v)}`))
+
+const modelId = ref((guessModel() ?? MODELS.find(m => m.id === 'iphone-16-pro')!).id)
+const making = ref<number | null>(null)
+const made = ref<{ url: string, name: string } | null>(null)
+const failure = ref('')
+
+async function make() {
+  const model = MODELS.find(m => m.id === modelId.value)!
+  const name = `${effectId.value}-${seed.value}-${sizeKey(model.screen)}`
+  cancelAnimationFrame(raf)
+  failure.value = ''
+  if (made.value) URL.revokeObjectURL(made.value.url)
+  made.value = null
+  making.value = 0
+  try {
+    const look = current()
+    const blob = await makeLivePhoto({ effect: effect.value, look, arrangement: arrangement.value, screen: model.screen, name, onProgress: p => making.value = p })
+    made.value = { url: URL.createObjectURL(blob), name: `${name}.pvt.zip` }
+    const a = document.createElement('a')
+    a.href = made.value.url
+    a.download = made.value.name
+    a.click()
+  }
+  catch (e) {
+    failure.value = e instanceof Error ? e.message : String(e)
+  }
+  finally {
+    making.value = null
+    restart()
+  }
+}
 
 async function copy() {
   await navigator.clipboard.writeText(settings.value)
@@ -120,7 +198,7 @@ onMounted(() => {
       effectId.value = saved.effect
       baseId.value = saved.from
       nextTick(() => {
-        loadLook({ ...base.value, seed: saved.seed, tune: saved.tune })
+        loadLook({ ...base.value, seed: saved.seed, tune: saved.tune, sky: saved.sky ?? base.value.sky, ink: saved.ink ?? base.value.ink })
       })
       return
     }
@@ -144,7 +222,7 @@ const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step
         <button
           type="button"
           class="relative block w-full cursor-pointer overflow-hidden rounded-[12.8%/5.9%] shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_30px_90px_-20px_rgb(0_0_0/0.9)] [container-type:inline-size]"
-          :style="{ aspectRatio: `${W} / ${H}`, background: `linear-gradient(${base.sky[0]}, ${base.sky[1]})` }"
+          :style="{ aspectRatio: `${W} / ${H}`, background: `linear-gradient(${skyTop}, ${skyBottom})` }"
           aria-label="Wake the phone"
           @click="restart"
         >
@@ -158,7 +236,7 @@ const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step
         <header>
           <h1 class="text-2xl font-semibold">Motion tuner</h1>
           <p class="mt-1 text-sm text-white/55">
-            Tune an effect, then copy the settings and send them over to render as a variant.
+            Tune an effect and its colours, then make the Live Photo for your iPhone right here.
             Tap the phone to wake it again.
           </p>
         </header>
@@ -214,6 +292,12 @@ const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step
         </section>
 
         <section class="space-y-4 rounded-2xl bg-white/[0.04] p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-medium">Motion</h2>
+            <button type="button" class="rounded-full bg-white/10 px-4 py-1.5 text-sm hover:bg-white/20" @click="randomize">
+              Randomize
+            </button>
+          </div>
           <div v-for="p in PARAMS[effectId]" :key="p.key" class="grid grid-cols-[9rem_1fr_3.5rem] items-center gap-3 text-sm">
             <span class="text-white/70">{{ p.label }}</span>
             <div v-if="p.options" class="flex gap-2">
@@ -231,6 +315,38 @@ const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step
           <button type="button" class="text-sm text-white/50 underline hover:text-white" @click="loadLook(base)">
             Reset to “{{ base.name }}”
           </button>
+        </section>
+
+        <section class="space-y-4 rounded-2xl bg-white/[0.04] p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-medium">Colours</h2>
+            <button type="button" class="rounded-full bg-white/10 px-4 py-1.5 text-sm hover:bg-white/20" @click="randomColours">
+              Random colours
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <label v-for="c in COLOURS" :key="c.label" class="block">
+              <span class="text-white/60">{{ c.label }}</span>
+              <input v-model="c.model.value" type="color" class="mt-1 block h-10 w-full cursor-pointer rounded-lg bg-white/10 p-1">
+            </label>
+          </div>
+        </section>
+
+        <section class="space-y-3 rounded-2xl bg-white/[0.04] p-5">
+          <h2 class="font-medium">Make the Live Photo</h2>
+          <div class="flex flex-wrap items-center gap-3 text-sm">
+            <select v-model="modelId" class="rounded-lg bg-white/10 px-3 py-2">
+              <option v-for="m in MODELS" :key="m.id" :value="m.id">{{ m.name }}</option>
+            </select>
+            <button type="button" class="rounded-full bg-white px-5 py-2.5 font-medium text-black hover:bg-white/90 disabled:opacity-50" :disabled="making !== null" @click="make">
+              {{ making === null ? 'Make Live Photo' : `Making… ${Math.round(making * 100)}%` }}
+            </button>
+            <a v-if="made" :href="made.url" :download="made.name" class="text-white/70 underline">Download again</a>
+          </div>
+          <p v-if="failure" class="text-sm text-red-300">{{ failure }}</p>
+          <p class="text-sm text-white/45">
+            Made in your browser. On iPhone: open it in Files, tap the zip, open the Live Photo, tap its name at the top → Save to Photos.
+          </p>
         </section>
 
         <section>
