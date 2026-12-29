@@ -66,9 +66,9 @@ export interface Sample {
 
 /**
  * The Live Photo movie: H.264 samples in decode order, 60 fps, in the template's tracks.
- * Its metadata tracks put the still at 0.5 s; the template movie is 48 frames, 0.8 s long.
+ * The template movie is 48 frames, 0.8 s long; `stillFrame` moves its still-image-time marker onto that frame.
  */
-export function buildMovie(samples: Sample[], avcC: Uint8Array, width: number, height: number, id: string): Uint8Array {
+export function buildMovie(samples: Sample[], avcC: Uint8Array, width: number, height: number, id: string, stillFrame: number): Uint8Array {
   const head = fromBase64(HEAD)
   const info = fromBase64(LIVE_PHOTO_INFO)
   const still = fromBase64(STILL_IMAGE_TIME)
@@ -111,6 +111,11 @@ export function buildMovie(samples: Sample[], avcC: Uint8Array, width: number, h
   const elst = path(video, 'edts', 'elst')
   new DataView(elst.head.buffer).setUint32(12, lead)
 
+  // The marker track waits with an empty edit, then shows its one sample of 1/600 s
+  const at = stillFrame * 10
+  new DataView(kid(stillTrack, 'tkhd').head.buffer).setUint32(20, at + 1)
+  new DataView(path(stillTrack, 'edts', 'elst').head.buffer).setUint32(8, at)
+
   const ilst = kid(kid(moov, 'meta'), 'ilst')
   const uuid = new TextEncoder().encode(id)
   ilst.head.set(uuid, ilst.head.length - uuid.length)
@@ -133,13 +138,13 @@ export function buildMovie(samples: Sample[], avcC: Uint8Array, width: number, h
   const view = new DataView(out.buffer)
   view.setUint32(mdatStart, mdatSize)
   out.set([0x6D, 0x64, 0x61, 0x74], mdatStart + 4)
-  let at = dataStart
+  let pos = dataStart
   for (const s of samples) {
-    out.set(s.data, at)
-    at += s.data.length
+    out.set(s.data, pos)
+    pos += s.data.length
   }
-  out.set(info, at)
-  out.set(still, at + info.length)
+  out.set(info, pos)
+  out.set(still, pos + info.length)
   write([moov], out, mdatStart + mdatSize)
   return out
 }

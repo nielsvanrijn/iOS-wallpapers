@@ -7,10 +7,11 @@ import { buildMovie, type Sample } from './mov'
 import { PLIST } from './template'
 
 const FPS = 60
-/** As tools/render.ts ships them: 48 frames, each 5 steps of motion, the still on frame 30 */
+/** 48 frames, each 5 steps of motion; the still is the last frame, 150 steps after the wake */
 const FRAMES = 48
 const WARP = 5
-const STILL = 30
+const STILL = FRAMES - 1
+const WAKE = STILL - 30
 const MAX_SIDE = 1920
 
 export interface MakeOptions {
@@ -55,7 +56,8 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
   let still: Uint8Array | undefined
   const scene = effect.create({ canvas, width: w, height: h, dpr: scale, look, clock: clockLayout(w, h).box, calm: calmAreas(w, h, arrangement), arrangement, host })
   try {
-    const warm = Math.round(effect.warmup * FPS)
+    // The frames before the wake run on from the warmup, so the still matches the preview's
+    const warm = Math.max(0, Math.round(effect.warmup * FPS) - WAKE * WARP)
     for (let i = 0; i < warm; i++) {
       scene.step(1 / FPS)
       scene.draw()
@@ -78,9 +80,9 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
       },
     })
     encoder.configure({ codec, width: vw, height: vh, bitrate: 6_000_000, framerate: FPS, avc: { format: 'avc' }, latencyMode: 'quality' })
-    scene.wake()
     for (let f = 0; f < FRAMES; f++) {
       if (f) for (let i = 0; i < WARP; i++) scene.step(1 / FPS)
+      if (f === WAKE) scene.wake()
       scene.draw()
       if (f === STILL) still = await stillJpeg(canvas, id)
       sctx.drawImage(canvas, 0, 0, vw, vh)
@@ -110,7 +112,7 @@ export async function makeLivePhoto({ effect, look, arrangement, screen, name, o
   }
   if (!avcC || !still) throw new Error('The encoder gave no H.264 configuration')
   // Chunks arrive in decode order, which is how the movie stores them
-  const movie = buildMovie(samples, avcC, vw, vh, id)
+  const movie = buildMovie(samples, avcC, vw, vh, id, STILL)
   onProgress?.(1)
   const dir = `${name}.pvt/`
   return zip([
