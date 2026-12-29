@@ -6,8 +6,9 @@ import { BLOOM } from '../catalog'
 import { lockLayout, type Box } from '../../lib/layout'
 import { paintSky, type Effect, type Scene, type SceneInit } from '../types'
 
-limits.dpr = 3
-limits.pixels = 14_000_000
+// A 3x WebGL layer with 4x MSAA and depth at full screen size crashes Safari on the iPhone; the flowers draw at 2x
+limits.dpr = 2
+limits.pixels = 2_000_000
 
 const DEFAULTS = { engine: 0, k: 1.2, dense: 1, power: 1.4, clock: 1, widgets: 0, buttons: 0, gust: 6, breeze: 0.5, gap: 1, scatter: 8, size: 1.25, fall: 1 }
 
