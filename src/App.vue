@@ -68,6 +68,8 @@ const current = (): Look => ({ ...base.value, seed: seed.value, tune: { ...tune 
 
 /** `fromBlack` wakes the phone from a dark screen, as the real lock screen does */
 async function restart(fromBlack = false) {
+  // The maker needs the memory and the seeded Math.random to itself
+  if (making.value !== null) return
   veilMs.value = 0
   veil.value = fromBlack ? 1 : 0
   cancelAnimationFrame(raf)
@@ -199,6 +201,9 @@ const steps = [
 async function make() {
   const name = `${effectId.value}-${base.value.id}-${seed.value}${arrangement.value === 'widgets' ? '-widgets' : ''}-${sizeKey(model.value.screen)}`
   cancelAnimationFrame(raf)
+  clearTimeout(timer)
+  scene?.dispose()
+  scene = undefined
   failure.value = ''
   if (made.value) URL.revokeObjectURL(made.value.url)
   made.value = null
@@ -227,9 +232,8 @@ async function share() {
   setTimeout(() => copied.value = false, 1500)
 }
 
-onMounted(async () => {
-  loadManifest().then(m => manifest.value = m)
-  // Shared links, and links from the old tuner page, carry the settings in the hash
+/** Shared links, and links from the old tuner page, carry the settings in the hash */
+async function fromHash() {
   try {
     const saved = JSON.parse(decodeURIComponent(location.hash.slice(1)))
     const e = EFFECTS.find(x => x.id === saved.effect)
@@ -244,8 +248,16 @@ onMounted(async () => {
   }
   catch {}
   loadLook(base.value)
+}
+
+onMounted(() => {
+  loadManifest().then(m => manifest.value = m)
+  fromHash()
+  // A link pasted into the open tab only changes the hash
+  window.addEventListener('hashchange', fromHash)
 })
 onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', fromHash)
   cancelAnimationFrame(raf)
   scene?.dispose()
 })
