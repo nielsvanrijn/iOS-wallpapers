@@ -53,4 +53,15 @@ export const PARAMS: Record<string, Param[]> = {
     p('puff', 'Puff on wake', 0, 3, 0.05),
     ...FLUID,
   ],
+  electric: [
+    p('engine', 'Engine', 0, 4, 1, ['Arcs', 'Forked', 'Filaments', 'Return', 'Mixed']),
+    p('preset', 'Wake burst', 0, 5, 1, ['Burst', 'Trace', 'Jolt', 'Zap', 'Fizzle', 'Tick']),
+    p('intensity', 'Intensity', 0, 2, 0.05),
+    p('bursts', 'Bursts from wake', 1, 12, 1),
+    p('gap', 'Seconds between', 0.1, 2, 0.05),
+    p('charge', 'Idle charge', 0, 1, 0.01),
+    p('surge', 'Charge on wake', 0, 1, 0.01),
+    p('pace', 'Speed', 0.25, 2, 0.05),
+    p('edges', 'Round', 0, 1, 1, ['Clock', 'Clock + widgets']),
+  ],
 }

@@ -63,4 +63,20 @@ export const SMOKE: EffectInfo = {
   ],
 }
 
-export const CATALOG = [TOPOGRAPHY, BLOOM, INK, SMOKE]
+const SPARK = { sky: ['#060608', '#121218'] as [string, string], ink: '#e6ecff', swatch: '#e6ecff' }
+
+export const ELECTRIC: EffectInfo = {
+  id: 'electric',
+  name: 'Electric',
+  tagline: 'A charge crackles round the clock; each time you wake your phone, it discharges in sparks and lightning.',
+  looks: [
+    { id: 'arcs', name: 'Arcs', ...SPARK, seed: 4, tune: { engine: 0 } },
+    { id: 'forked', name: 'Forked', ...SPARK, seed: 12, tune: { engine: 1 } },
+    { id: 'filaments', name: 'Filaments', ...SPARK, seed: 21, tune: { engine: 2 } },
+    { id: 'return-stroke', name: 'Return stroke', ...SPARK, seed: 33, tune: { engine: 3 } },
+    { id: 'storm', name: 'Storm', ...SPARK, seed: 51, tune: { engine: 4, intensity: 1.8, preset: 1, bursts: 8, gap: 0.35, surge: 0.6, edges: 1 } },
+    { id: 'charged', name: 'Charged', ...SPARK, seed: 67, tune: { engine: 0, charge: 0.85, surge: 0.15, preset: 2, bursts: 3, gap: 1.1 } },
+  ],
+}
+
+export const CATALOG = [TOPOGRAPHY, BLOOM, INK, SMOKE, ELECTRIC]
