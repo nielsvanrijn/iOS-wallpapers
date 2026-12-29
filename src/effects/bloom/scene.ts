@@ -9,9 +9,11 @@ import { paintSky, type Effect, type Scene, type SceneInit } from '../types'
 limits.dpr = 3
 limits.pixels = 14_000_000
 
+const DEFAULTS = { engine: 0, k: 1.2, dense: 1, power: 1.4, buttons: 0, gust: 6, breeze: 0.5 }
+
 function createBloom(init: SceneInit): Scene {
   const { canvas, width, height, dpr, host, look, clock } = init
-  const t = { engine: 0, k: 1.2, power: 1.4, buttons: 0, gust: 6, breeze: 0.5, ...look.tune }
+  const t = { ...DEFAULTS, ...look.tune }
   const ctx = canvas.getContext('2d')!
   const fx = document.createElement('canvas')
   fx.width = canvas.width
@@ -26,7 +28,7 @@ function createBloom(init: SceneInit): Scene {
     const h = b.hh * 2
     return {
       el: host, ink, x: b.x, y: b.y, w, h, r, round: 2 * (w + h - 4 * r) + TAU * r, k,
-      from: { x: -w * 0.4, y: h * 0.5 }, power: t.power, held: true, reduced: false, still: 0, alpha: 1, left: 0,
+      from: { x: -w * 0.4, y: h * 0.5 }, power: t.power, dense: t.dense, held: true, reduced: false, still: 0, alpha: 1, left: 0,
     }
   }
   // A wreath round the clock, as the lab grows one round an element; with widgets it takes in the widget row
@@ -72,5 +74,6 @@ export const bloom: Effect = {
   // The flowers open first; the clip starts with them in full bloom
   warmup: 4.5,
   duration: 1,
+  defaults: DEFAULTS,
   create: createBloom,
 }

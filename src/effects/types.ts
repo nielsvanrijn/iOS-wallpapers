@@ -44,6 +44,8 @@ export interface Effect extends EffectInfo {
   /** Seconds simulated before the clip starts, and the length of the clip */
   warmup: number
   duration: number
+  /** Motion settings a look's `tune` overrides */
+  defaults: Record<string, number>
   create(init: SceneInit): Scene
 }
 

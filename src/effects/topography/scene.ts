@@ -14,7 +14,10 @@ void main() {
   o = vec4(uInk * line, line);
 }`
 
-const DEFAULTS = { density: 14, speed: 1.4, hurry: 0.55, width: 1.1, hills: 1, summit: 0 }
+export const DEFAULTS = { density: 14, speed: 1.4, hurry: 0.55, width: 1.1, hills: 1, summit: 0 }
+
+// One WebGL context for every scene on the page, so the tuner can rebuild scenes freely
+let shared: View | undefined
 
 function createTopography({ canvas, width, height, dpr, look, calm }: SceneInit): Scene {
   const ctx = canvas.getContext('2d')!
@@ -22,7 +25,7 @@ function createTopography({ canvas, width, height, dpr, look, calm }: SceneInit)
   fx.width = canvas.width
   fx.height = canvas.height
   const fxCtx = fx.getContext('2d')!
-  const view = new View()
+  const view = shared?.ok ? shared : (shared = new View())
   view.users++
   const land = new Land(look.seed)
   const t = { ...DEFAULTS, ...look.tune }
@@ -56,5 +59,6 @@ export const topography: Effect = {
   ...TOPOGRAPHY,
   warmup: 0.5,
   duration: 1,
+  defaults: DEFAULTS,
   create: createTopography,
 }

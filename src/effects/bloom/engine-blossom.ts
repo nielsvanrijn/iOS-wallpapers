@@ -194,7 +194,7 @@ export function createBlossom(): Engine {
   function plant(bed: Bed, hurry = 1) {
     const from = nearestEdge(bed, bed.from)
     const size = 18.5 * bed.k
-    const gap = size * 4.9 / (0.45 + 0.55 * bed.power)
+    const gap = size * 4.9 / (0.45 + 0.55 * bed.power) / (bed.dense ?? 1)
     const n = Math.max(3, Math.round(bed.round / gap))
     const phase = rand(0, 1)
     for (let i = 0; i < n; i++) {

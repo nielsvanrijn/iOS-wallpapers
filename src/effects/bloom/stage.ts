@@ -53,6 +53,8 @@ export interface Bed {
   /** Where a bloom starts, from the element's centre */
   from: Point
   power: number
+  /** Flowers per length of outline, relative to the lab */
+  dense?: number
   held: boolean
   reduced: boolean
   /** Reduced motion fades a still picture: its goal, level and seconds left */

@@ -23,6 +23,15 @@ const FEED = 0.5
 
 interface Drop { x: number, y: number, age: number, seed: number, power: number }
 
+const SHARED = {
+  // Ink: drops before the clip, drops on waking, their size and strength
+  drops: 4, burst: 1, size: 1, power: 1, curl: 4,
+  // Smoke: threads, the share of the width they rise from, their thickness, a side wind and the waking puff
+  threads: 5, spread: 0.8, thick: 1, wind: 0, puff: 1,
+}
+const INK_DEFAULTS = { ...SHARED, turbulence: 260, rise: -30, fade: 0.06, thin: 0.006 }
+const SMOKE_DEFAULTS = { ...SHARED, turbulence: 170, rise: 320, fade: 0.1, thin: 0.015 }
+
 function createFlow(kind: 'ink' | 'smoke', init: SceneInit): Scene {
   const { canvas, width: w, height: h, dpr, look, calm, arrangement } = init
   const ctx = canvas.getContext('2d')!
@@ -32,13 +41,7 @@ function createFlow(kind: 'ink' | 'smoke', init: SceneInit): Scene {
   const fxCtx = fx.getContext('2d')!
   const fluid = Fluid.open(w, h)
   if (!fluid) throw new Error('Ink and smoke need WebGL2 with float textures')
-  const t = {
-    // Ink: drops before the clip, their size and strength, and how the water moves
-    drops: 4, size: 1, power: 1, turbulence: kind === 'ink' ? 260 : 170, curl: 4, rise: kind === 'ink' ? -30 : 320,
-    // Smoke: threads, the share of the width they rise from, their thickness, a side wind and the waking puff
-    threads: 5, spread: 0.8, thick: 1, wind: 0, puff: 1,
-    ...look.tune,
-  }
+  const t = { ...(kind === 'ink' ? INK_DEFAULTS : SMOKE_DEFAULTS), ...look.tune }
   /** The lab effect is sized for a button; a lock screen is a few times larger */
   const S = 2.2 * w / 393 * t.size
   const stir: Stir = {
@@ -102,7 +105,7 @@ function createFlow(kind: 'ink' | 'smoke', init: SceneInit): Scene {
 
   return {
     wake() {
-      if (kind === 'ink') drop(1)
+      if (kind === 'ink') for (let i = 0; i < t.burst; i++) drop(1)
       else breath = 0
     },
     step(dt) {
@@ -115,14 +118,14 @@ function createFlow(kind: 'ink' | 'smoke', init: SceneInit): Scene {
         const live = drops.filter(d => d.age < FEED)
         for (const d of live) pour(d, dt)
         for (const d of drops) d.age += dt
-        stir.fade = 0.06
-        stir.thin = 0.006
+        stir.fade = t.fade
+        stir.thin = t.thin
       }
       else {
         smoke(dt)
         if (breath >= 0) breath += dt
-        stir.fade = 0.1
-        stir.thin = 0.015
+        stir.fade = t.fade
+        stir.thin = t.thin
       }
       stir.dt = dt
       stir.time = time
@@ -159,6 +162,7 @@ export const ink: Effect = {
   ...INK,
   warmup: 3.2,
   duration: 1,
+  defaults: INK_DEFAULTS,
   create: init => createFlow('ink', init),
 }
 
@@ -166,5 +170,6 @@ export const smoke: Effect = {
   ...SMOKE,
   warmup: 6,
   duration: 1,
+  defaults: SMOKE_DEFAULTS,
   create: init => createFlow('smoke', init),
 }

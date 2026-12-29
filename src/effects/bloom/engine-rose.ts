@@ -289,7 +289,7 @@ export function createRose(): Engine {
       const main = wind(bed, from, way, half, 1.55 * k, 0, way > 0 ? phase : phase + 0.6)
       const side = wind(bed, from + way * 9 * k, way, half * rand(0.62, 0.86), 1.05 * k, 0.12, phase + Math.PI + rand(-0.4, 0.4))
       shoots.push(main, side)
-      const step = 104 * k / (0.45 + 0.55 * power)
+      const step = 104 * k / (0.45 + 0.55 * power) / (bed.dense ?? 1)
       for (let d = step * (way > 0 ? rand(0.12, 0.3) : rand(0.5, 0.75)); d < half - 6; d += step * rand(0.72, 1.25)) {
         const s = 19.5 * k * rand(0.78, 1.12)
         growths.push(growth(bed, main, d, 'rose', s))
