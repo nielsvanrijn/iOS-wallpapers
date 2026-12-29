@@ -24,14 +24,10 @@ export const TOPOGRAPHY: EffectInfo = {
 export const BLOOM: EffectInfo = {
   id: 'bloom',
   name: 'Bloom',
-  tagline: 'An open wreath of cherry blossom or climbing rose grows up round the clock, with single flowers strewn below; each time you wake your phone, they let go and tumble down.',
+  tagline: 'Cherry blossom or climbing rose grows round the clock, the widgets or the corner buttons, with single flowers strewn below; each time you wake your phone, they let go and tumble down.',
   looks: [
     { id: 'blossom', name: 'Blossom', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 3, swatch: '#f5a3c0', tune: { engine: 0, scatter: 7 } },
     { id: 'rose', name: 'Rose', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 5, swatch: '#f0859f', tune: { engine: 1, scatter: 6 } },
-    { id: 'blossom-corners', name: 'Blossom + corners', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 13, swatch: '#f5a3c0', tune: { engine: 0, buttons: 1, breeze: 0.3, scatter: 4, size: 1.1 } },
-    { id: 'rose-corners', name: 'Rose + corners', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 29, swatch: '#f0859f', tune: { engine: 1, buttons: 1, k: 1.1, scatter: 0 } },
-    { id: 'storm', name: 'Petal storm', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 37, swatch: '#f5a3c0', tune: { engine: 0, power: 2, k: 0.95, gust: 12, breeze: 0.25, scatter: 12, size: 1.15, fall: 1.3 } },
-    { id: 'grand', name: 'Grand roses', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 41, swatch: '#f0859f', tune: { engine: 1, k: 1.35, power: 1.1, scatter: 4, size: 1.1, fall: 0.8 } },
   ],
 }
 

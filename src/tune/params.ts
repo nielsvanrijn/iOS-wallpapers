@@ -34,6 +34,8 @@ export const PARAMS: Record<string, Param[]> = {
     p('power', 'Bloom strength', 0.3, 3, 0.05),
     p('gust', 'Petals on wake', 0, 60, 1),
     p('breeze', 'Seconds between petals', 0.05, 2, 0.05),
+    p('clock', 'Round the clock', 0, 1, 1, ['Off', 'On']),
+    p('widgets', 'Round the widgets', 0, 1, 1, ['Off', 'On']),
     p('buttons', 'Corner buttons', 0, 1, 1, ['Off', 'On']),
     p('gap', 'Wreath open at the top', 0, 1, 0.05),
     p('scatter', 'Single flowers', 0, 20, 1),

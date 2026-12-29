@@ -65,38 +65,6 @@
       "widgets": {
         "poster": "wallpapers/bloom/rose/widgets/poster.jpg"
       }
-    },
-    "blossom-corners": {
-      "clean": {
-        "poster": "wallpapers/bloom/blossom-corners/clean/poster.jpg"
-      },
-      "widgets": {
-        "poster": "wallpapers/bloom/blossom-corners/widgets/poster.jpg"
-      }
-    },
-    "rose-corners": {
-      "clean": {
-        "poster": "wallpapers/bloom/rose-corners/clean/poster.jpg"
-      },
-      "widgets": {
-        "poster": "wallpapers/bloom/rose-corners/widgets/poster.jpg"
-      }
-    },
-    "storm": {
-      "clean": {
-        "poster": "wallpapers/bloom/storm/clean/poster.jpg"
-      },
-      "widgets": {
-        "poster": "wallpapers/bloom/storm/widgets/poster.jpg"
-      }
-    },
-    "grand": {
-      "clean": {
-        "poster": "wallpapers/bloom/grand/clean/poster.jpg"
-      },
-      "widgets": {
-        "poster": "wallpapers/bloom/grand/widgets/poster.jpg"
-      }
     }
   },
   "ink": {

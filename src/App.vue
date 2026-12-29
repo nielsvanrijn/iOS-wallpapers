@@ -33,7 +33,12 @@ const skyBottom = ref(base.value.sky[1])
 const ink = ref(base.value.ink)
 const arrangement = ref<Arrangement>('clean')
 const speed = ref<1 | 5>(1)
-const keepRunning = ref(false)
+/** After the still: stop there, keep the effect running, or lock and wake the phone again */
+const after = ref<'stop' | 'run' | 'loop'>('stop')
+const AFTER = [{ id: 'stop', name: 'Stop at the still' }, { id: 'run', name: 'Keep running' }, { id: 'loop', name: 'Loop wake' }] as const
+/** A black veil over the screen, as when the phone is locked, and how fast it fades */
+const veil = ref(0)
+const veilMs = ref(0)
 const status = ref('')
 const COLOURS = [{ label: 'Sky top', model: skyTop }, { label: 'Sky bottom', model: skyBottom }, { label: 'Effect', model: ink }]
 
@@ -61,7 +66,10 @@ function loadLook(look: Look) {
 
 const current = (): Look => ({ ...base.value, seed: seed.value, tune: { ...tune }, sky: [skyTop.value, skyBottom.value], ink: ink.value, swatch: ink.value })
 
-async function restart() {
+/** `fromBlack` wakes the phone from a dark screen, as the real lock screen does */
+async function restart(fromBlack = false) {
+  veilMs.value = 0
+  veil.value = fromBlack ? 1 : 0
   cancelAnimationFrame(raf)
   scene?.dispose()
   scene = undefined
@@ -81,13 +89,17 @@ async function restart() {
   }
   s.wake()
   status.value = ''
+  if (fromBlack) {
+    veilMs.value = 350
+    veil.value = 0
+  }
   let steps = 0
   const start = performance.now()
   const frame = (now: number) => {
     if (scene !== s) return
     // Fixed steps against the wall clock, so 120 Hz screens play at the same speed
     const due = Math.floor((now - start) / 1000 * FPS) * speed.value
-    const goal = keepRunning.value ? due : Math.min(due, STILL_STEPS)
+    const goal = after.value === 'run' ? due : Math.min(due, STILL_STEPS)
     if (goal > steps) {
       while (steps < goal) {
         s.step(1 / FPS)
@@ -95,10 +107,19 @@ async function restart() {
       }
       s.draw()
     }
-    if (keepRunning.value || steps < STILL_STEPS) raf = requestAnimationFrame(frame)
+    if (after.value === 'run' || steps < STILL_STEPS) raf = requestAnimationFrame(frame)
+    else if (after.value === 'loop') setTimeout(() => lock(s), 1500)
     else status.value = 'Tap the phone to wake it again'
   }
   raf = requestAnimationFrame(frame)
+}
+
+/** Turns the screen off and wakes it again, unless something restarted the scene meanwhile */
+function lock(s: Scene) {
+  if (scene !== s || after.value !== 'loop') return
+  veilMs.value = 220
+  veil.value = 1
+  setTimeout(() => scene === s && after.value === 'loop' && restart(true), 700)
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -120,7 +141,7 @@ function pickLook(i: number) {
   loadLook(base.value)
 }
 watch([seed, arrangement, speed, skyTop, skyBottom, ink, () => ({ ...tune })], later)
-watch(keepRunning, v => v && restart())
+watch(after, v => v !== 'stop' && restart(v === 'loop'))
 
 /** Math.random is the scene's seeded one, so the dice for the controls come from crypto */
 const dice = () => crypto.getRandomValues(new Uint32Array(1))[0]! / 2 ** 32
@@ -272,10 +293,11 @@ const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step
         class="relative mx-auto block w-[min(72vw,320px)] cursor-pointer overflow-hidden rounded-[12.8%/5.9%] shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_30px_90px_-20px_rgb(0_0_0/0.9)] [container-type:inline-size]"
         :style="{ aspectRatio: `${W} / ${H}`, background: `linear-gradient(${skyTop}, ${skyBottom})` }"
         aria-label="Wake the phone"
-        @click="restart"
+        @click="restart(true)"
       >
         <canvas ref="canvas" class="absolute inset-0 h-full w-full" />
         <LockOverlay :width="W" :height="H" :widgets="arrangement === 'widgets'" />
+        <div data-veil class="pointer-events-none absolute inset-0 bg-black" :style="{ opacity: veil, transition: `opacity ${veilMs}ms ease-out` }" />
       </button>
       <p class="mt-3 h-5 text-center text-[13px] text-mute">{{ status }}</p>
       <div class="mt-3 flex justify-center gap-2 text-[13px]">
@@ -283,10 +305,11 @@ const fmt = (v: number | undefined, step: number) => v === undefined ? '' : step
           {{ v === 1 ? 'Real speed' : '5×, as on the phone' }}
         </button>
       </div>
-      <label class="mt-3 flex items-center justify-center gap-2 text-[13px] text-mute">
-        <input v-model="keepRunning" type="checkbox" class="size-4">
-        Keep running after the still
-      </label>
+      <div class="mt-2 flex justify-center gap-2 text-[13px]">
+        <button v-for="a in AFTER" :key="a.id" type="button" class="pill !px-3 !py-1.5" :data-on="after === a.id" @click="after = a.id">
+          {{ a.name }}
+        </button>
+      </div>
     </div>
 
     <div class="flex min-w-0 flex-col gap-8">
