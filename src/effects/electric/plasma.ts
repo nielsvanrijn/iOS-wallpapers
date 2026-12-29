@@ -1,9 +1,9 @@
 // What ui-vue's `forked` and `filaments` engines share (duplicated there in both files), frame-driven
-import type { Preset, Rim, Setup } from './stage'
+import { loopLength, onLoop, rimLength, rimPath, type Preset, type Rim, type Setup } from './stage'
 
 export interface Paint { body: string, core: string, glow: CanvasGradient }
-/** A rim as these engines walk it: top-left, size, radius and outline length */
-export interface Ring { x: number, y: number, w: number, h: number, r: number, length: number }
+/** A rim as these engines walk it: top-left, size, radius and the length the electricity can use */
+export interface Ring { x: number, y: number, w: number, h: number, r: number, length: number, open?: boolean }
 export interface Field { rim: Ring, level: number, carry: number, time: number }
 export interface Timed { age: number, life: number, paint: Paint }
 interface Flash extends Timed { rim: Ring, x: number, y: number, point: boolean, quiet: boolean, shake: boolean }
@@ -69,7 +69,7 @@ export function createPlasma({ ctx, dpr, color, dark, host }: Setup) {
     let g = rings.get(rim)
     if (!g) {
       const r = Math.min(rim.w / 2, rim.h / 2, rim.r)
-      g = { x: rim.x, y: rim.y, w: rim.w, h: rim.h, r, length: 2 * (rim.w + rim.h) + (tau - 8) * r }
+      g = { x: rim.x, y: rim.y, w: rim.w, h: rim.h, r, length: rimLength(rim.w, rim.h, r, rim.open), open: rim.open }
       rings.set(rim, g)
     }
     return g
@@ -77,11 +77,12 @@ export function createPlasma({ ctx, dpr, color, dark, host }: Setup) {
 
   // Walk the rounded perimeter by distance, keeping the outward normal.
   function edge(g: Ring, s: number) {
-    const { w, h, r, length } = g
+    const { w, h, r } = g
     const a = w - 2 * r
     const b = h - 2 * r
     const turn = r * Math.PI / 2
-    let d = (s % length + length) % length
+    const length = loopLength(w, h, r)
+    let d = (onLoop(w, h, r, g.open, s) % length + length) % length
     const sign = d >= length / 2 ? -1 : 1
     if (sign < 0) d -= length / 2
     let x: number, y: number, nx: number, ny: number
@@ -136,7 +137,7 @@ export function createPlasma({ ctx, dpr, color, dark, host }: Setup) {
 
   function outline(g: Ring, p: Paint, alpha: number, shift = 0) {
     ctx.beginPath()
-    ctx.roundRect(g.x + shift, g.y, g.w, g.h, g.r)
+    rimPath(ctx, g.x + shift, g.y, g.w, g.h, g.r, g.open)
     plasma(p, alpha)
   }
 

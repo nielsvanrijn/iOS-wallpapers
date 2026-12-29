@@ -1,5 +1,5 @@
 // Port of ui-vue's electric-sparks `arcs` engine (useSparks.ts), frame-driven: `step` simulates, `draw` only paints
-import type { Engine, Preset, Rim, Setup } from './stage'
+import { loopLength, onLoop, rimLength, rimPath, type Engine, type Preset, type Rim, type Setup } from './stage'
 
 interface Rgb { r: number, g: number, b: number }
 interface Paint { color: Rgb, core: Rgb }
@@ -10,7 +10,9 @@ interface Geometry {
   w: number
   h: number
   radius: number
+  /** Length the electricity can use */
   perimeter: number
+  open?: boolean
   /** Top-left of the rim, in points */
   ox: number
   oy: number
@@ -115,7 +117,8 @@ function edgeAt(g: Geometry, s: number): EdgePoint {
   const { w, h, radius: r } = g
   const arc = (Math.PI / 2) * r
   const segs = [w - 2 * r, arc, h - 2 * r, arc, w - 2 * r, arc, h - 2 * r, arc]
-  let d = ((s % g.perimeter) + g.perimeter) % g.perimeter
+  const loop = loopLength(w, h, r)
+  let d = ((onLoop(w, h, r, g.open, s) % loop) + loop) % loop
   let i = 0
   while (i < 7 && d > segs[i]!) d -= segs[i++]!
   const corner = (cx: number, cy: number, from: number) => {
@@ -150,7 +153,7 @@ export function createArcs({ ctx, dpr, color: css, dark, host }: Setup): Engine 
     let g = shapes.get(rim)
     if (!g) {
       const radius = Math.min(rim.r, rim.w / 2, rim.h / 2)
-      g = { w: rim.w, h: rim.h, radius, perimeter: 2 * (rim.w + rim.h - 4 * radius) + 2 * Math.PI * radius, ox: rim.x, oy: rim.y }
+      g = { w: rim.w, h: rim.h, radius, perimeter: rimLength(rim.w, rim.h, radius, rim.open), open: rim.open, ox: rim.x, oy: rim.y }
       shapes.set(rim, g)
     }
     return g
@@ -327,7 +330,7 @@ export function createArcs({ ctx, dpr, color: css, dark, host }: Setup): Engine 
     if (level <= 0) return
     const dx = e.shake ? shakeAt(t, e.shake) : 0
     ctx.beginPath()
-    ctx.roundRect(g.ox + dx, g.oy, g.w, g.h, g.radius)
+    rimPath(ctx, g.ox + dx, g.oy, g.w, g.h, g.radius, g.open)
     ctx.strokeStyle = rgba(e.paint.color, level * (dark ? 0.3 : 0.2))
     ctx.lineWidth = 7
     ctx.stroke()
@@ -360,7 +363,7 @@ export function createArcs({ ctx, dpr, color: css, dark, host }: Setup): Engine 
     const { g, level: l } = c
     const paint = chargePaint(c)
     ctx.beginPath()
-    ctx.roundRect(g.ox, g.oy, g.w, g.h, g.radius)
+    rimPath(ctx, g.ox, g.oy, g.w, g.h, g.radius, g.open)
     ctx.strokeStyle = rgba(paint.color, (0.08 + 0.4 * l) * c.shimmer * (dark ? 1 : 0.7))
     ctx.lineWidth = 3 + 7 * l
     ctx.stroke()

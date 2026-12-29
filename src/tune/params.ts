@@ -35,6 +35,10 @@ export const PARAMS: Record<string, Param[]> = {
     p('gust', 'Petals on wake', 0, 60, 1),
     p('breeze', 'Seconds between petals', 0.05, 2, 0.05),
     p('buttons', 'Corner buttons', 0, 1, 1, ['Off', 'On']),
+    p('gap', 'Wreath open at the top', 0, 1, 0.05),
+    p('scatter', 'Single flowers', 0, 20, 1),
+    p('size', 'Single flower size', 0.5, 2.5, 0.05),
+    p('fall', 'Fall speed', 0.3, 3, 0.05),
   ],
   ink: [
     p('drops', 'Drops before', 0, 12, 1),
@@ -63,5 +67,11 @@ export const PARAMS: Record<string, Param[]> = {
     p('surge', 'Charge on wake', 0, 1, 0.01),
     p('pace', 'Speed', 0.25, 2, 0.05),
     p('edges', 'Round', 0, 1, 1, ['Clock', 'Clock + widgets']),
+    p('rim', 'Clock rim', 0, 1, 1, ['Off', 'On']),
+    p('bolts', 'Storm bolts', 0, 12, 1),
+    p('angle', 'Bolt angle', 0, 1, 0.05),
+    p('branches', 'Branches', 0, 2, 0.05),
+    p('flash', 'Sky flash', 0, 1, 0.01),
+    p('distant', 'Distant flickers', 0, 1, 0.05),
   ],
 }

@@ -9,8 +9,32 @@
 export type Preset = 'burst' | 'trace' | 'zap' | 'tick' | 'jolt' | 'fizzle'
 export const PRESETS: Preset[] = ['burst', 'trace', 'jolt', 'zap', 'fizzle', 'tick']
 
-/** A rounded rectangle the electricity runs round: top-left corner, size and corner radius, in points */
-export interface Rim { x: number, y: number, w: number, h: number, r: number }
+/**
+ * A rounded rectangle the electricity runs round: top-left corner, size and corner radius, in points.
+ * An `open` rim leaves out its top edge and top corners: a U from the top of its right side round to the top of its left.
+ */
+export interface Rim { x: number, y: number, w: number, h: number, r: number, open?: boolean }
+
+/** Length of the whole rounded outline */
+export const loopLength = (w: number, h: number, r: number) => 2 * (w + h - 4 * r) + 2 * Math.PI * r
+
+/** Length the electricity can use: the whole loop, or the U of an open rim */
+export const rimLength = (w: number, h: number, r: number, open?: boolean) => loopLength(w, h, r) - (open ? w - 2 * r + Math.PI * r : 0)
+
+/** Maps `s` along the rim to arc length on the whole loop, clockwise from the top-left; an open rim clamps at its ends */
+export function onLoop(w: number, h: number, r: number, open: boolean | undefined, s: number) {
+  if (!open) return s
+  return w - 2 * r + Math.PI * r / 2 + Math.max(0, Math.min(rimLength(w, h, r, true), s))
+}
+
+/** Adds the rim's outline to the current path */
+export function rimPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, open?: boolean) {
+  if (!open) return ctx.roundRect(x, y, w, h, r)
+  ctx.moveTo(x + w, y + r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.lineTo(x, y + r)
+}
 
 export interface Setup {
   /** Where the engine draws; its transform is set to `dpr` before each draw */

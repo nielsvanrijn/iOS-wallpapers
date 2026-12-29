@@ -1,4 +1,6 @@
 // The colour and outline helpers of ui-vue's electric-sparks overlay.ts, without its canvas sizing and loop
+import { loopLength, onLoop, rimPath } from './stage'
+
 export interface Rgb { r: number, g: number, b: number }
 
 /** One colour spread over the temperatures of a discharge, from the core to the last afterglow */
@@ -17,7 +19,9 @@ export interface Geometry {
   w: number
   h: number
   radius: number
+  /** Length the electricity can use */
   perimeter: number
+  open?: boolean
   /** Top-left of the rim, in points */
   ox: number
   oy: number
@@ -89,7 +93,8 @@ export function edgeAt(g: Geometry, s: number, out: EdgePoint): EdgePoint {
   const arc = (Math.PI / 2) * r
   const across = w - 2 * r
   const down = h - 2 * r
-  let d = ((s % g.perimeter) + g.perimeter) % g.perimeter
+  const loop = loopLength(w, h, r)
+  let d = ((onLoop(w, h, r, g.open, s) % loop) + loop) % loop
   let i = 0
   for (; i < 7; i++) {
     const seg = i % 2 ? arc : i % 4 ? down : across
@@ -121,7 +126,7 @@ export function edgeAt(g: Geometry, s: number, out: EdgePoint): EdgePoint {
 /** Outline path of the rim, grown by `grow` points */
 export function outline(ctx: CanvasRenderingContext2D, g: Geometry, dx = 0, grow = 0) {
   ctx.beginPath()
-  ctx.roundRect(g.ox + dx - grow, g.oy - grow, g.w + grow * 2, g.h + grow * 2, g.radius + grow)
+  rimPath(ctx, g.ox + dx - grow, g.oy - grow, g.w + grow * 2, g.h + grow * 2, g.radius + grow, g.open)
 }
 
 /** Draws the ink's light sprite around a point */

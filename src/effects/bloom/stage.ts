@@ -55,6 +55,8 @@ export interface Bed {
   power: number
   /** Flowers per length of outline, relative to the lab */
   dense?: number
+  /** Share of each half of the outline that grows, from `from` on; below 1 the ring stays open opposite it */
+  reach?: number
   held: boolean
   reduced: boolean
   /** Reduced motion fades a still picture: its goal, level and seconds left */
@@ -83,6 +85,10 @@ export interface Engine {
   retreat: (bed: Bed) => void
   /** One loose piece on the breeze */
   drift: (bed: Bed) => void
+  /** Whole flowers on their own at canvas points, apart from any outline; they open with the bed's colours */
+  strew: (bed: Bed, spots: Point[], size: number) => void
+  /** The strewn flowers let go one by one and fall; `pace` scales their speed */
+  drop: (pace: number) => void
   /** The element changed size */
   fit: (bed: Bed) => void
   /** Reduced motion: everything open, or lying down, without a transition */

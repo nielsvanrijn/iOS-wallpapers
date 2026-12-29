@@ -1,5 +1,5 @@
 import type { MaybeRefOrGetter, Ref } from 'vue'
-import { Air, around, facing, fly, loose, multiply, restPose, rotate, touch, eased, type Loose, type Quat, type Vec } from './air'
+import { Air, around, facing, fly, keep, loose, multiply, restPose, rotate, touch, eased, type Loose, type Quat, type Vec } from './air'
 import { HEAD, MAX_BEDS, PLACE, Pieces, plainHalo, sharedPainter, SURROUND, type Painter, type PetalLook } from './render'
 import { clamp, distance, edgeAt, lerp, nearestEdge, rand, smooth, TAU, usePetalsStage, type Bed, type Engine, type Frame, type PetalsOptions, type Rgb } from './stage'
 
@@ -146,6 +146,12 @@ interface Flower {
   lift: number
   /** Direction of its stem on the outline */
   stem: number
+  /** A strewn flower has a body of its own instead of a place on the outline */
+  body?: Loose
+  /** Seconds until it lets go, once it is told to */
+  drops?: number
+  /** Seconds it has been falling */
+  fell: number
 }
 
 export function createBlossom(): Engine {
@@ -186,7 +192,7 @@ export function createBlossom(): Engine {
       })),
       stamens: bud ? [] : Array.from({ length: size > 9 ? 13 : 8 }, (_, i): Stamen => ({ angle: i * 2.4 + rand(-0.3, 0.3), lean: rand(0.12, 0.62), len: rand(0.34, 0.56) })),
       full: bud ? rand(0.02, 0.2) : rand(0.86, 1),
-      grown: 0, state: 'grow', age: 0, until: 0, left: 1, sway: 0, swing: 0, lift: rand(0.7, 1.3), stem: rand(-0.6, 0.6),
+      grown: 0, state: 'grow', age: 0, until: 0, left: 1, sway: 0, swing: 0, lift: rand(0.7, 1.3), stem: rand(-0.6, 0.6), fell: 0,
     }
   }
 
@@ -201,6 +207,7 @@ export function createBlossom(): Engine {
       const at = (i + phase + rand(-0.2, 0.2)) / n * bed.round
       let away = Math.abs(at - from) % bed.round
       away = Math.min(away, bed.round - away) / (bed.round / 2)
+      if (away > (bed.reach ?? 1)) continue
       const start = away * 0.95 * hurry
       const many = Math.random() < 0.25 ? 1 : Math.random() < 0.5 ? 2 : Math.random() < 0.7 ? 3 : 4
       let x = at - many * size * 0.5
@@ -294,14 +301,16 @@ export function createBlossom(): Engine {
     if (f.state !== 'close' && f.age > f.delay) f.grown = Math.min(1, f.grown + dt / f.pace)
     else if (f.state === 'close' && f.age > f.delay) f.grown = Math.max(0, f.grown - dt / CLOSE)
     const e = edgeAt(bed, f.at)
-    const x = bed.x + e.x + e.nx * f.out
-    const y = bed.y + e.y + e.ny * f.out
+    const { body } = f
+    const x = body ? body.pos[0] : bed.x + e.x + e.nx * f.out
+    const y = body ? body.pos[1] : bed.y + e.y + e.ny * f.out
+    if (body) f.z = body.pos[2]
     air.sample(x, y, 0)
     // A light spring on a short stalk
     f.swing += ((clamp(air.x / 150, -1, 1) * 0.62 * f.lift - f.sway) * 46 - f.swing * 5.4) * dt
     f.sway += f.swing * dt
     if (!air.speed && Math.abs(f.sway) < 0.004 && Math.abs(f.swing) < 0.02) f.sway = f.swing = 0
-    const moving = f.grown !== before || f.state === 'shed' || f.sway !== 0 || (f.state === 'grow' && f.grown < 1) || f.state === 'close'
+    const moving = f.grown !== before || f.state === 'shed' || f.fell > 0 || f.sway !== 0 || (f.state === 'grow' && f.grown < 1) || f.state === 'close'
     if (!f.grown) return moving
 
     const swell = smooth(0, 0.55, f.grown)
@@ -314,19 +323,21 @@ export function createBlossom(): Engine {
 
     if (f.left > 0) {
       const l = f.size * (0.5 + 0.5 * open)
-      pieces.shade(px + 1.2, y + 2 + f.size * 0.16, l * 0.92, 0, l * 0.88, 0.75, false, tint(bed), (ink.dark ? 0.4 : 0.26) * swell * f.left * alpha)
+      // A falling flower leaves its shadow behind
+      const lie = 1 - smooth(0, 0.4, f.fell)
+      pieces.shade(px + 1.2, y + 2 + f.size * 0.16, l * 0.92, 0, l * 0.88, 0.75, false, tint(bed), (ink.dark ? 0.4 : 0.26) * swell * f.left * alpha * lie)
       if (ink.dark && f.full > 0.5) pieces.shade(px, y, f.size * 1.5, 0, f.size * 1.5, 1, true, ink.base, 0.1 * open * f.left * alpha)
     }
 
     // The calyx and its stalk, which tuck under the outline
     const back = rotate(tip, swayed, 0, 0, -1)
-    const ex = bed.x + e.x - e.nx * 1.5 + e.ny * f.stem * f.size
-    const ey = bed.y + e.y - e.ny * 1.5 - e.nx * f.stem * f.size
     const cx = px + back[0] * size * 0.2
     const cy = y + back[1] * size * 0.2
     const cz = f.z - size * 0.16
+    const ex = body ? cx + back[0] * size * 0.5 : bed.x + e.x - e.nx * 1.5 + e.ny * f.stem * f.size
+    const ey = body ? cy + back[1] * size * 0.5 : bed.y + e.y - e.ny * 1.5 - e.nx * f.stem * f.size
     const wood = (1 - smooth(0.55, 1, bare)) * alpha
-    pieces.strand(cx, cy, cz, size * 0.045, ex, ey, Math.min(cz, -1), size * 0.035, 0.46, 0.38, 0.2, wood)
+    pieces.strand(cx, cy, cz, size * 0.045, ex, ey, body ? cz + back[2] * size * 0.5 : Math.min(cz, -1), size * 0.035, 0.46, 0.38, 0.2, wood)
     pieces.strand(px, y, cz + size * 0.1, size * 0.1, px + back[0] * size * 0.26, y + back[1] * size * 0.26, cz, size * 0.055, 0.5, 0.2, 0.2, wood)
 
     let on = 0
@@ -343,7 +354,7 @@ export function createBlossom(): Engine {
       spot[0] += px
       spot[1] += y
       spot[2] += f.z
-      if (f.state === 'shed' && f.age > p.leaves) {
+      if ((f.state === 'shed' || (f.fell > 0 && p.leaves > 0)) && f.age > p.leaves) {
         free(f, p, spot, petalTurn, curl, cup, s)
         f.swing += rand(-1.6, 1.6)
         continue
@@ -440,8 +451,40 @@ export function createBlossom(): Engine {
       : clamp(-heap * rand(0, 1.4) + rand(-12, 12), -reach, reach))
   }
 
+  /** A strewn flower comes off: a little hop, a slow tumble, and now and then a petal of its own */
+  function letGo(f: Flower) {
+    const b = f.body!
+    b.vel = [rand(-10, 16), rand(-26, -8), rand(-6, 12)]
+    b.spin = [rand(-2.2, 2.2), rand(-2.2, 2.2), rand(-1.6, 1.6)]
+    for (const p of f.petals) if (Math.random() < 0.22) p.leaves = f.age + rand(0.5, 3)
+  }
+
   return {
     color: NATURAL,
+    strew(bed, spots, size) {
+      for (const s of spots) {
+        const f = flower(bed, 0, size * rand(0.85, 1.15), false, rand(0.2, 1.8), OPEN * rand(0.9, 1.25))
+        const z = rand(4, 22)
+        const turn = facing([0, 0, 0, 1], rand(-0.5, 0.5), rand(-0.5, 0.35), 1)
+        multiply(turn, turn, around(part, 0, 0, 1, rand(0, TAU)))
+        f.body = loose(bed, [s.x, s.y, z], turn, f.size, { slow: rand(54, 72), nimble: rand(0.002, 0.005), heavy: 0.5 })
+        f.turn = f.body.turn
+        f.z = z
+        f.full = rand(0.92, 1)
+        // No stalk to swing on: the wind only rocks it a little
+        f.lift = rand(0.25, 0.45)
+        flowers.push(f)
+      }
+      flowers.sort((a, b) => a.z - b.z)
+    },
+    drop(pace) {
+      // The highest let go first, so the lower ones are still on their way down at the still
+      const strewn = flowers.filter(f => f.body && f.drops === undefined).sort((a, b) => a.body!.pos[1] - b.body!.pos[1])
+      strewn.forEach((f, i) => {
+        f.drops = (rand(0, 0.45) + i / Math.max(1, strewn.length - 1) * 1.8) / pace
+        f.body!.slow *= pace
+      })
+    },
     bloom(bed) {
       const there = mine(bed)
       for (const f of there) Object.assign(f, { state: 'grow', age: f.delay, delay: 0 })
@@ -509,6 +552,12 @@ export function createBlossom(): Engine {
       if (!calm) air.step(f.dt, f.time, beds)
       let n = 0
       for (const o of flowers) {
+        if (o.body && o.drops !== undefined && (o.drops -= f.dt) <= 0) {
+          if (!o.fell) letGo(o)
+          o.fell += f.dt
+          fly(o.body, air, f.dt)
+          keep(o.body)
+        }
         if (show(o, beds.indexOf(o.bed), f.dt)) moving = true
         if (o.state === 'grow' && !o.bed.held && !o.bed.reduced && o.grown === 1) {
           o.until ||= f.time + STAY
@@ -516,7 +565,8 @@ export function createBlossom(): Engine {
           else due = Math.min(due, o.until)
         }
         else o.until = 0
-        const done = (o.state === 'close' && !o.grown) || (o.state === 'shed' && o.left < 0.03 && o.petals.every(p => p.gone))
+        const gone = !!o.body && (o.body.pos[1] > f.h + 50 || o.body.pos[0] < -60 || o.body.pos[0] > f.w + 60)
+        const done = gone || (o.state === 'close' && !o.grown) || (o.state === 'shed' && o.left < 0.03 && o.petals.every(p => p.gone))
         if (!done) flowers[n++] = o
       }
       flowers.length = n

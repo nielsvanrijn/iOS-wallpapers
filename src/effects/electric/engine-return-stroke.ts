@@ -2,7 +2,7 @@
 import { resolveColor } from './engine-arcs'
 import { createBloom } from './glow'
 import { clamp01, edgeAt, JOLT, light, makeInk, outline, rand, shakeAt, type EdgePoint, type Geometry, type Ink } from './ink'
-import type { Engine, Preset, Rim, Setup } from './stage'
+import { rimLength, type Engine, type Preset, type Rim, type Setup } from './stage'
 
 /** One jagged channel; branches start part of the way along their parent */
 interface Channel {
@@ -106,7 +106,7 @@ export function createReturnStroke({ ctx, dpr, width, height, color, dark, host 
     let g = shapes.get(rim)
     if (!g) {
       const radius = Math.min(rim.r, rim.w / 2, rim.h / 2)
-      g = { w: rim.w, h: rim.h, radius, perimeter: 2 * (rim.w + rim.h - 4 * radius) + 2 * Math.PI * radius, ox: rim.x, oy: rim.y, cw: width, ch: height }
+      g = { w: rim.w, h: rim.h, radius, perimeter: rimLength(rim.w, rim.h, radius, rim.open), open: rim.open, ox: rim.x, oy: rim.y, cw: width, ch: height }
       shapes.set(rim, g)
     }
     return g

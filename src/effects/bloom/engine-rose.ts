@@ -1,5 +1,5 @@
 import type { MaybeRefOrGetter, Ref } from 'vue'
-import { Air, around, facing, fly, loose, multiply, restPose, rotate, touch, type Loose, type Quat, type Vec } from './air'
+import { Air, around, facing, fly, keep, loose, multiply, restPose, rotate, touch, type Loose, type Quat, type Vec } from './air'
 import { HEAD, MAX_BEDS, PLACE, Pieces, plainHalo, sharedPainter, SURROUND, type Painter, type PetalLook } from './render'
 import { clamp, distance, edgeAt, lerp, nearestEdge, rand, smooth, TAU, usePetalsStage, type Bed, type Engine, type Frame, type PetalsOptions, type Rgb } from './stage'
 
@@ -159,6 +159,18 @@ interface Growth {
   seed: number
 }
 
+/** A rose on its own with two leaves, off the outline; it can let go and fall */
+interface Lone {
+  vine: Vine
+  rose: Growth
+  body: Loose
+  leaves: { angle: number, size: number, seed: number }[]
+  /** Seconds until it opens, and until it lets go once it is told to */
+  delay: number
+  drops?: number
+  fell: number
+}
+
 interface Vine {
   bed: Bed
   shoots: Shoot[]
@@ -178,6 +190,7 @@ export function createRose(): Engine {
   let own: Painter | undefined
   let vines: Vine[] = []
   let flying: Loose[] = []
+  let lone: Lone[] = []
   let moving = false
   let due = Infinity
   const pieces = new Pieces()
@@ -284,8 +297,10 @@ export function createRose(): Engine {
     const growths: Growth[] = []
     const { k, round, power } = bed
     const phase = rand(0, TAU)
+    const reach = bed.reach ?? 1
     for (const way of [1, -1] as const) {
-      const half = round / 2 * (way > 0 ? 1.04 : 0.98)
+      // A full ring overlaps a little at the far side; an open one stays even
+      const half = round / 2 * (reach < 1 ? reach : way > 0 ? 1.04 : 0.98)
       const main = wind(bed, from, way, half, 1.55 * k, 0, way > 0 ? phase : phase + 0.6)
       const side = wind(bed, from + way * 9 * k, way, half * rand(0.62, 0.86), 1.05 * k, 0.12, phase + Math.PI + rand(-0.4, 0.4))
       shoots.push(main, side)
@@ -465,7 +480,7 @@ export function createRose(): Engine {
   }
 
   /** Draws a rose petal by petal; true while it is coming apart */
-  function blossom(v: Vine, g: Growth, x: number, y: number, z: number, index: number) {
+  function blossom(v: Vine, g: Growth, x: number, y: number, z: number, index: number, lie = 1) {
     const { bed } = v
     const { ink, alpha } = bed
     const swell = smooth(0, 0.5, g.open)
@@ -474,7 +489,7 @@ export function createRose(): Engine {
     multiply(swayed, around(part, 0.25, 0.97, 0, g.sway * 0.8), g.turn)
     const px = x + g.sway * g.size * 0.35
     const l = size * (0.55 + 0.45 * open)
-    pieces.shade(px + 1.5, y + 2.5 + size * 0.16, l * 0.95, 0, l * 0.9, 0.7, false, tint(bed), (ink.dark ? 0.5 : 0.3) * swell * g.left * alpha)
+    pieces.shade(px + 1.5, y + 2.5 + size * 0.16, l * 0.95, 0, l * 0.9, 0.7, false, tint(bed), (ink.dark ? 0.5 : 0.3) * swell * g.left * alpha * lie)
     if (ink.dark && g.full > 0.5) pieces.shade(px, y, size * 1.7, 0, size * 1.7, 1, true, ink.base, 0.1 * open * g.left * alpha)
     // Stalk, hip and sepals
     const down = rotate(tip, swayed, 0, 0, -1)
@@ -510,6 +525,57 @@ export function createRose(): Engine {
     }
     g.left = on / g.petals.length
     return v.state === 'shed' && on > 0
+  }
+
+  /** Moves one strewn rose on and draws it, its leaves behind it and a short stalk */
+  function single(l: Lone, index: number, f: Frame) {
+    const { vine: v, rose: g, body } = l
+    const { bed } = v
+    l.delay -= f.dt
+    v.age += f.dt
+    if (l.delay <= 0 && g.open < 1) {
+      g.open = Math.min(1, g.open + f.dt / g.pace)
+      moving = true
+    }
+    if (l.drops !== undefined && (l.drops -= f.dt) <= 0) {
+      if (!l.fell) {
+        body.vel = [rand(-10, 16), rand(-26, -8), rand(-6, 12)]
+        body.spin = [rand(-2, 2), rand(-2, 2), rand(-1.5, 1.5)]
+        // Now and then an outer petal comes off on the way down
+        v.state = 'shed'
+        g.petals.forEach((p, i) => p.leaves = i < 6 && Math.random() < 0.4 ? v.age + rand(0.4, 3) : Infinity)
+      }
+      l.fell += f.dt
+      fly(body, air, f.dt)
+      keep(body)
+      moving = true
+    }
+    if (!g.open) return
+    const [x, y, z] = body.pos
+    air.sample(x, y, 0)
+    g.swing += ((clamp(air.x / 150, -1, 1) * 0.4 * Math.abs(g.limp) - g.sway) * 44 - g.swing * 5) * f.dt
+    g.sway += g.swing * f.dt
+    if (g.sway) moving = true
+    const t = smooth(0, 1, g.open)
+    const back = rotate(mid, g.turn, 0, 0, -1)
+    const stalk = g.size * 0.3
+    g.x = -back[0] * stalk
+    g.y = -back[1] * stalk
+    g.z = -back[2] * stalk
+    const sx = x + back[0] * stalk
+    const sy = y + back[1] * stalk
+    const sz = z + back[2] * stalk
+    for (const leaf of l.leaves) {
+      multiply(swayed, around(part, 0.25, 0.97, 0, g.sway * 0.8), g.turn)
+      multiply(petalTurn, swayed, around(part, 0, 0, 1, leaf.angle))
+      multiply(petalTurn, petalTurn, around(part, 1, 0, 0, lerp(0.9, -0.3, t)))
+      const s = leaf.size * (0.3 + 0.7 * t)
+      const a = rotate(tip, petalTurn, 0, g.size * 0.36 * t, 0)
+      pieces.strand(sx, sy, sz, s * 0.05, sx + a[0], sy + a[1], sz + a[2], s * 0.035, 0.45, 0.45, 0.24, bed.alpha)
+      rotate(spot, petalTurn, 0, s * 0.5, 0)
+      put(index, [sx + a[0] + spot[0], sy + a[1] + spot[1], sz + a[2] + spot[2]], petalTurn, s, 0.45 + 0.2 * Math.sin(leaf.seed), lerp(2.2, 0.7, t), 0.37, leaf.seed, LEAF, 1, bed.alpha)
+    }
+    blossom(v, g, x + g.x, y + g.y, z + g.z, index, 1 - smooth(0, 0.4, l.fell))
   }
 
   /** Moves one loose piece and draws it; false when it is gone */
@@ -591,6 +657,33 @@ export function createRose(): Engine {
 
   return {
     color: NATURAL,
+    strew(bed, spots, size) {
+      for (const at of spots) {
+        const z = rand(4, 22)
+        const turn = facing([0, 0, 0, 1], rand(-0.5, 0.5), rand(-0.5, 0.35), 1)
+        multiply(turn, turn, around(part, 0, 0, 1, rand(0, TAU)))
+        const body = loose(bed, [at.x, at.y, z], turn, size, { slow: rand(60, 78), nimble: rand(0.002, 0.005), heavy: 0.5 })
+        const s = size * rand(0.85, 1.15)
+        const shoot: Shoot = { length: 0, thick: 0, late: 0, spots: new Float32Array(6), gap: 1 }
+        const g: Growth = {
+          shoot, at: 0, kind: 'rose', size: s, turn: body.turn, x: 0, y: 0, z: 0, open: 0, pace: rand(1.25, 1.7), full: rand(0.9, 1), petals: rose(s, false), left: 1, leaves: 0, gone: false,
+          sway: 0, swing: 0, limp: rand(0.7, 1.3), seed: rand(0, TAU),
+        }
+        const vine: Vine = { bed, shoots: [], growths: [g], grown: 1, time: 1, state: 'grow', age: 0, wait: 0, until: 0, hurry: 1 }
+        const turnLeaves = rand(0, TAU)
+        const leaves = [0, 1].map(i => ({ angle: turnLeaves + i * rand(1.6, 2.6), size: 15 * bed.k * rand(0.9, 1.2) * size / (19.5 * bed.k), seed: rand(0, TAU) }))
+        lone.push({ vine, rose: g, body, leaves, delay: rand(0.2, 1.8), fell: 0 })
+      }
+      lone.sort((a, b) => a.body.pos[2] - b.body.pos[2])
+    },
+    drop(pace) {
+      // The highest let go first, so the lower ones are still on their way down at the still
+      const strewn = lone.filter(l => l.drops === undefined).sort((a, b) => a.body.pos[1] - b.body.pos[1])
+      strewn.forEach((l, i) => {
+        l.drops = (rand(0, 0.45) + i / Math.max(1, strewn.length - 1) * 1.8) / pace
+        l.body.slow *= pace
+      })
+    },
     bloom(bed) {
       const there = mine(bed)
       for (const v of there) Object.assign(v, { state: 'grow', age: 0, until: 0 })
@@ -660,6 +753,7 @@ export function createRose(): Engine {
     wipe(bed) {
       vines = vines.filter(v => v.bed !== bed)
       flying = flying.filter(p => p.bed !== bed)
+      lone = lone.filter(l => l.vine.bed !== bed)
     },
     draw(f, beds) {
       const painter = paint()
@@ -691,15 +785,21 @@ export function createRose(): Engine {
       n = 0
       for (const p of flying) if (sail(p, beds.indexOf(p.bed), f)) flying[n++] = p
       flying.length = n
+      lone = lone.filter((l) => {
+        single(l, beds.indexOf(l.vine.bed), f)
+        const [x, y] = l.body.pos
+        return y < f.h + 50 && x > -60 && x < f.w + 60
+      })
       if (painter.ok) painter.draw(f, beds, pieces, LOOK)
       else for (const bed of beds) plainHalo(f, bed, bed.alpha * Math.max(0, ...vines.filter(v => v.bed === bed).map(v => smooth(0, 1, v.grown))))
       if (calm) return Infinity
       return moving || (air.speed > 0 && n > 0) ? 0 : Math.max(0.001, due - f.time)
     },
-    empty: all => !vines.length && !flying.some(p => !all || !p.stray),
+    empty: all => !vines.length && !lone.length && !flying.some(p => !all || !p.stray),
     clear() {
       vines = []
       flying = []
+      lone = []
       air.speed = air.goal = air.left = 0
       own?.leave()
       own = undefined

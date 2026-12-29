@@ -141,6 +141,8 @@ export interface Loose {
   rest: { x: number, y: number, z: number, pose: Quat, until: number, since: number } | undefined
   /** Brought by the breeze, not by a trigger */
   stray: boolean
+  /** Share of the wind it shrugs off, for something heavier than a petal */
+  heavy?: number
 }
 
 const GRAVITY = 430
@@ -153,7 +155,10 @@ export function fly(p: Loose, air: Air, dt: number) {
   const parts = Math.ceil(dt / 0.009)
   const h = dt / parts
   air.sample(p.pos[0], p.pos[1], p.pos[2])
-  const { x: wx, y: wy, z: wz } = air
+  const share = 1 - (p.heavy ?? 0)
+  const wx = air.x * share
+  const wy = air.y * share
+  const wz = air.z * share
   const across = GRAVITY / (p.slow * p.slow)
   for (let i = 0; i < parts; i++) {
     const n = rotate(axis, p.turn, 0, 0, 1)
@@ -218,6 +223,14 @@ export function loose(bed: Bed, pos: Vec, turn: Quat, size: number, more: Partia
   return {
     bed, pos, turn, size, vel: [0, 0, 0], spin: [rand(-2, 2), rand(-2, 2), rand(-1, 1)], slow: rand(38, 54), nimble: rand(0.004, 0.012), screw: rand(-1, 1),
     kind: 0, curl: rand(0.35, 0.7), cup: rand(0.25, 0.5), wide: 0.52, seed: rand(0, TAU), age: 0, life: rand(5, 8), lands: false, aim: undefined, rest: undefined, stray: false, ...more,
+  }
+}
+
+/** Holds a whole flower in the sharp middle layer, so it never splits between sharp and blurred petals */
+export function keep(p: Loose, near = 34, far = -20) {
+  if (p.pos[2] > near || p.pos[2] < far) {
+    p.pos[2] = clamp(p.pos[2], far, near)
+    p.vel[2] = 0
   }
 }
 

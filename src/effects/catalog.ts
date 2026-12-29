@@ -24,14 +24,14 @@ export const TOPOGRAPHY: EffectInfo = {
 export const BLOOM: EffectInfo = {
   id: 'bloom',
   name: 'Bloom',
-  tagline: 'A wreath of cherry blossom or climbing rose opens round the clock; each time you wake your phone, a gust blows petals past.',
+  tagline: 'An open wreath of cherry blossom or climbing rose grows up round the clock, with single flowers strewn below; each time you wake your phone, they let go and tumble down.',
   looks: [
-    { id: 'blossom', name: 'Blossom', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 3, swatch: '#f5a3c0', tune: { engine: 0 } },
-    { id: 'rose', name: 'Rose', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 5, swatch: '#f0859f', tune: { engine: 1 } },
-    { id: 'blossom-corners', name: 'Blossom + corners', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 11, swatch: '#f5a3c0', tune: { engine: 0, buttons: 1, breeze: 0.3 } },
-    { id: 'rose-corners', name: 'Rose + corners', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 29, swatch: '#f0859f', tune: { engine: 1, buttons: 1, k: 1.1 } },
-    { id: 'storm', name: 'Petal storm', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 37, swatch: '#f5a3c0', tune: { engine: 0, power: 2, k: 0.95, gust: 12, breeze: 0.25 } },
-    { id: 'grand', name: 'Grand roses', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 47, swatch: '#f0859f', tune: { engine: 1, k: 1.35, power: 1.1 } },
+    { id: 'blossom', name: 'Blossom', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 3, swatch: '#f5a3c0', tune: { engine: 0, scatter: 7 } },
+    { id: 'rose', name: 'Rose', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 5, swatch: '#f0859f', tune: { engine: 1, scatter: 6 } },
+    { id: 'blossom-corners', name: 'Blossom + corners', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 13, swatch: '#f5a3c0', tune: { engine: 0, buttons: 1, breeze: 0.3, scatter: 4, size: 1.1 } },
+    { id: 'rose-corners', name: 'Rose + corners', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 29, swatch: '#f0859f', tune: { engine: 1, buttons: 1, k: 1.1, scatter: 0 } },
+    { id: 'storm', name: 'Petal storm', sky: ['#101014', '#1c1c22'], ink: '#f5a3c0', seed: 37, swatch: '#f5a3c0', tune: { engine: 0, power: 2, k: 0.95, gust: 12, breeze: 0.25, scatter: 12, size: 1.15, fall: 1.3 } },
+    { id: 'grand', name: 'Grand roses', sky: ['#101014', '#1c1c22'], ink: '#f0859f', seed: 41, swatch: '#f0859f', tune: { engine: 1, k: 1.35, power: 1.1, scatter: 4, size: 1.1, fall: 0.8 } },
   ],
 }
 
@@ -68,14 +68,14 @@ const SPARK = { sky: ['#060608', '#121218'] as [string, string], ink: '#e6ecff',
 export const ELECTRIC: EffectInfo = {
   id: 'electric',
   name: 'Electric',
-  tagline: 'A charge crackles round the clock; each time you wake your phone, it discharges in sparks and lightning.',
+  tagline: 'A charge crackles round the clock, or a storm gathers over it; each time you wake your phone, lightning strikes.',
   looks: [
     { id: 'arcs', name: 'Arcs', ...SPARK, seed: 4, tune: { engine: 0 } },
     { id: 'forked', name: 'Forked', ...SPARK, seed: 12, tune: { engine: 1 } },
     { id: 'filaments', name: 'Filaments', ...SPARK, seed: 21, tune: { engine: 2 } },
     { id: 'return-stroke', name: 'Return stroke', ...SPARK, seed: 33, tune: { engine: 3 } },
-    { id: 'storm', name: 'Storm', ...SPARK, seed: 51, tune: { engine: 4, intensity: 1.8, preset: 1, bursts: 8, gap: 0.35, surge: 0.6, edges: 1 } },
-    { id: 'charged', name: 'Charged', ...SPARK, seed: 67, tune: { engine: 0, charge: 0.85, surge: 0.15, preset: 2, bursts: 3, gap: 1.1 } },
+    { id: 'storm', name: 'Thunderstorm', sky: ['#06070d', '#141925'], ink: '#dde5ff', seed: 51, swatch: '#dde5ff', tune: { rim: 0, bolts: 6, angle: 0.3, branches: 1.1, flash: 0.6, distant: 0.5 } },
+    { id: 'squall', name: 'Squall', sky: ['#09070f', '#191424'], ink: '#e6dcff', seed: 67, swatch: '#e6dcff', tune: { engine: 3, charge: 0.25, surge: 0.3, bursts: 2, gap: 1.2, bolts: 5, angle: 0.9, branches: 0.8, flash: 0.45, distant: 0.3 } },
   ],
 }
 
